@@ -1,0 +1,143 @@
+/* --- Main Page Layout --- */
+.npc-page-wrapper {
+  padding: 20px;
+  font-family: sans-serif;
+  line-height: 1.6;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+}
+
+.npc-page-content {
+  max-width: 700px;
+  margin: auto;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.npc-header {
+  padding: 20px 30px;
+  text-align: center;
+  border-bottom: 2px solid #eee;
+}
+
+.npc-header h1 {
+  margin: 10px 0 5px 0;
+}
+
+.npc-occupation {
+  font-size: 1.1em;
+  color: #555;
+  margin: 0;
+}
+
+.npc-back-link {
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #007bff;
+  text-decoration: none;
+}
+.npc-back-link:hover {
+  text-decoration: underline;
+}
+
+.npc-section {
+  padding: 10px 30px 20px 30px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+.npc-section:last-child {
+  border-bottom: none;
+}
+
+.npc-section h2 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* --- Collapsible Button Styling --- */
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collapsible-header h2 {
+  margin: 10px 0; /* Match section h2 */
+}
+
+.collapsible-icon {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.collapsible-content {
+  padding: 10px;
+}
+/* 1. The hoverable text */
+.tooltip {
+  position: relative; /* This is crucial for positioning the tooltip */
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+/* 2. The tooltip bubble */
+.tooltip::after {
+  content: attr(data-tooltip); /* Get text from the data-tooltip attribute */
+  position: absolute;
+  bottom: 135%; /* Position it above the text */
+  left: 50%;
+  transform: translateX(-50%); /* Center it horizontally */
+  
+  /* Pizzaz */
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  white-space: nowrap; /* Keep it on one line */
+  
+  /* Fade-in animation */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10;
+}
+
+/* 3. The little triangle arrow */
+.tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: calc(135% - 5px); /* Position it at the bottom of the bubble */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* Create the triangle */
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+  
+  /* Fade-in animation */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10;
+}
+
+/* 4. Show the tooltip and arrow on hover */
+.tooltip:hover::after,
+.tooltip:hover::before {
+  opacity: 1;
+  visibility: visible;
+}

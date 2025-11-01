@@ -1,0 +1,471 @@
+{
+  "nameAdjectives": ["Whispering", "Arcane", "Glimmering", "Hidden", "Curious", "Forbidden", "Astral", "Ember", "Shadowed", "Moonlit", "Sunken", "Forgotten", "Laughing", "Enchanted", "Jeweled", "Veiled", "Radiant", "Wondrous", "Marvelous"],
+  "nameNouns": ["Wares", "Cauldron", "Tome", "Wand", "Flask", "Amulet", "Orb", "Scroll", "Lantern", "Key", "Mirror", "Emporium", "Eye", "Trinket", "Bazaar", "Market", "Fiend", "Sage", "Vault","Menagerie", "Emporium", "Wares", "Shop", "Curiosities", "Trinkets", "Sanctum", "Repository", "Boutique", "Parlor"],
+
+  "namePatterns": ["descriptorNoun", "npcLastName", "npcFirstNameDescriptorType", "npcDescriptorFirstNameType","animalPossessiveNoun"],
+  "shopTypeDescriptors": ["Magical", "Arcane", "Mystical", "Wondrous", "Curious", "Peculiar", "Enchanted"],
+  "shopTypeNouns": ["Menagerie", "Emporium", "Wares", "Shop", "Curiosities", "Trinklets", "Sanctum", "Repository", "Boutique", "Parlor", "Market"],
+
+
+  "locationContextIntros": {
+    "tucked": "tucked away in",
+    "nestled": "nestled between",
+    "down": "found down",
+    "off": "just off",
+    "at_end": "at the end of"
+  },
+  "locationContextTypes": {
+    "tucked": ["alley", "corner", "shadow", "side-street"],
+    "nestled": ["shops", "buildings", "crates", "houses"],
+    "down": ["stairs", "stairs", "stairs", "path", "street", "alley"],
+    "off": ["square", "thoroughfare", "street"],
+    "at_end": ["alley", "street", "courtyard", "path", "stairs", "stairs"]
+  },
+  "locationContextDescriptors": {
+    "alley": ["narrow", "dark", "echoing", "winding", "shadowy", "fog-filled", "secluded", "lonely", "quiet", "twisting", "grimy"],
+    "corner": ["hidden", "dusty", "quiet", "forgotten"],
+    "shadow": ["deep", "cool", "looming", "shifting"],
+    "side-street": ["overgrown", "cobbled", "bustling", "deserted", "narrow", "quiet", "winding"],
+    "shops": ["two rundown", "several quaint", "various noisy", "a row of specialized"],
+    "buildings": ["two ancient, leaning", "several tall, narrow", "modern, square-fronted", "ornate stone"],
+    "crates": ["towering stacks of", "a jumble of discarded", "rows of sealed", "partially broken", "an odd assortment of different sized"],
+    "houses": ["ancient, leaning", "brightly painted residential", "stern-looking town", "humble thatched", "old, abandoned", "well-kept brick"],
+    "stairs": ["a flight of", "a set of", "a narrow spiral of"],
+    "path": ["winding cobblestone", "moss-covered dirt", "barely-visible", "gravel", "stone", "overgrown", "dusty"],
+    "street": ["winding cobblestone", "bustling market", "quiet residential", "old paved", "rustic gravel", "small side", "narrow side", "busy main"],
+    "square": ["main", "busy market", "quiet cobbled", "oddly shaped", "old brick", "forgotten town"],
+    "thoroughfare": ["busy", "wide cobbled", "crowded market", "main"],
+    "row": ["merchant's", "short", "noisy", "colorful"],
+    "courtyard": ["secluded", "small stone", "hidden inner", "overgrown", "busy", "garden"]
+  },
+  "stairApproachDescriptors_stone": ["well-worn", "moss-covered", "echoing", "steep", "narrow", "crumbling", "smooth", "damp", "cold", "polished"],
+  "stairApproachDescriptors_wood": ["well-worn", "rickety", "steep", "narrow", "splintered", "creaking", "polished"],
+
+  "entranceApproach": ["The entrance is", "The way in is"],
+  "entranceTypes": ["door", "curtain", "archway", "marker"],
+
+  "doorTypes": ["plain wooden door", "iron-banded oak door", "sliding panel of dark wood", "heavy studded door", "arched doorway", "wrought iron door", "polished stone door", "petrified pine door"],
+  "doorDescriptors": ["unmarked", "graffiti-covered", "newly painted", "weather-beaten", "old", "scarred"],
+  "doorFeatures": ["with a small barred window", "featuring a complex locking mechanism", "missing a handle", "slightly ajar", "set deep within the wall"],
+
+  "curtainTypes": ["heavy velvet curtain", "beaded curtain", "torn canvas sheet", "thick embroidered tapestry", "simple leather flap", "straw mat", "thin silk drape", "quilted cotton blanket"],
+  "curtainDescriptors": ["faded", "dusty", "shimmering", "patched", "dark-colored", "intricately woven"],
+  "curtainPrefix": ["instead of a door, there is", "hanging over the doorway is", "obscuring the entrance is"],
+
+  "archwayDescriptors": ["simple stone archway", "ornate carved arch", "low brick arch", "crumbling stone arch", "tall wooden arch", "rough hewn arch", "archway made of many colored stones", "twisted iron archway"],
+  "archwayFeatures": ["leading into darkness", "covered in strange symbols", "partially obscured by vines", "framing a heavy door within", "with flickering lanterns on either side", "decorated with small hanging charms"],
+  "archwayPrefix": ["The entrance is", "The way in is", "The only entry is through"],
+
+  "markerTypes": ["lantern", "knocker", "symbol", "rune", "hanging charm", "glyph", "plaque"],
+  "markerPrefix": ["marked by", "shown only by", "distinguished by"],
+  "markerDescriptors_Simple": ["glowing", "painted", "carved", "oddly shaped", "heavy", "strange", "intricate", "barely visible", "bronze", "iron"],
+
+  "facadeDescriptors": ["crumbling", "ivy-covered", "plain", "ornate", "darkened", "nondescript", "colorful", "weathered", "fresh", "shoddy", "sturdy", "slightly leaning"],
+  "facadeFeatures": ["with peeling paint", "showing signs of recent repair", "with strange symbols etched near the door", "covered in climbing vines", "adorned with faded murals", "with windows boarded up", "with a small display window", "with a small awning providing shade", "adorned with brightly painted trim", "with a crooked chimney rising above"],
+  "facadePrefix": ["The building has", "It presents", "The shop itself has"],
+
+  "signTypes": ["no sign", "simple wooden sign", "ornate metal sign", "hanging painted sign", "faded banner", "ornate carved sign"],
+  "signDescriptors": ["weathered", "cryptic", "barely legible", "swinging gently"],
+  "signDepictionsDescriptor": ["depicting", "showing", "painted with"],
+  "signPrefix": ["identified by", "marked with", "advertising itself with"],
+  "signIcons": ["stylized eye", "pair of crossed wands", "spilled ink bottle", "flask", "stack of tomes", "smiling mouth", "glass orb", "twisted staff", "jeweled ring", "mystical rune", "crescent moon", "sunburst", "ancient key", "magical amulet", "glowing crystal", "arcane symbol", "strange feather", "flame", "lightning bolt", "magic circle", "pine tree"],
+  "signNone": ["There is no sign to indicate what kind of shop this is.", "No sign hangs outside to identify the shop.", "The shop has no sign at its entrance.", "There is no visible sign marking this shop.", "No sign is present to show what this shop is."],
+
+  "entryObservations": ["Stepping inside,", "Upon entering,", "As you push open the door,", "Inside,", "Once you've entered,"],
+  "smellIntros": ["the air smells", "you catch the scent", "there is an aroma that smells"],
+  "smellIntensities": ["strongly", "faintly", "lightly", "overwhelmingly", "vaguely"],
+  "smellConnectors": ["of"],
+  "smellDescriptors": ["sweet", "dank", "sour", "sharp", "musty", "acrid", "pungent", "earthy"],
+  "smellStructureTypes": ["intensity+noun", "intensity+noun+and+noun", "descriptor+aroma+noun"],
+
+  "soundIntros": ["you hear", "the shop is filled with the sound of", "silence is broken only by the sound of"],
+  "soundDescriptors": ["faint", "gentle", "distant", "occasional", "constant", "loud"],
+  "soundNouns": ["humming", "bubbling", "crackling", "chime", "whispers", "scratching", "dripping", "ticking"],
+
+
+  "dirtyMagicShopFeatures": ["a thick layer of dust covering every surface", "cobwebs hanging in the corners", "scraps of parchment and broken glass littered on the floor", "several items appearing to be cracked or damaged", "shelves disorganized and packed full", "strange multi-colored stains on the floor", "grimy windows that let in little light", "a counter that is sticky to the touch", "flickering lights casting odd shadows", "a cauldron overflowing with murky liquid", "several broken crates stacked haphazardly", "candles dripping wax onto the floor and counters", "old, tattered rugs that have seen better days", "a rickety ladder leading to a cluttered loft area"],
+  "cleanMagicShopFeatures": ["polished wooden shelves gleaming in the light", "crystal-clear glass display cases", "neatly organized counters of labeled items", "freshly swept floors free of dust", "brightly lit spaces showcasing various curiosities", "well-maintained furniture arranged thoughtfully about", "spotless windows letting in ample sunlight", "carefully arranged items that invite exploration", "a comfortable seating area for patrons", "beautifully framed artwork adorning the walls", "a tidy workspace behind the counter", "fresh flowers in a vase on the counter", "soft rugs that have been well loved"],
+
+  "tempIntros": ["the air feels", "it is", "the room is", "you feel"],
+  "tempDescriptors": ["strangely", "surprisingly", "unnaturally", "noticeably", "faintly", "distinctly", "uncomfortably", "oddly", "unusually", "somewhat"],
+  "tempStates": ["cold", "warm", "damp", "dry", "cool", "clammy", "stifling", "humid", "frigid", "sweltering", "hot", "chilly", "crisp"],
+  "tempNounDescriptors": ["strange", "surprising", "unnatural", "noticeable", "faint", "distinct", "uncomfortable"],
+  "tempNouns": ["chill", "warmth", "dampness", "dryness", "draft", "heat", "coolness"],
+
+  "lightIntros": ["the shop is", "the interior is", "it is", "the room is"],
+  "lightDescriptors": ["dimly", "brightly", "faintly", "oddly", "gently", "poorly", "eerily", "softly", "harshly", "warmly", "coldly"],
+  "lightStates": ["lit", "illuminated"],
+  "lightSourcePhrases": ["by an unknown source", "by flickering candles", "by gently glowing orbs", "by shafts of dusty light", "by a cool, magical glow", "by a warm, steady light", "by floating motes of light", "by beams of colored light", "by softly glowing runes", "by lanterns hanging from the rafters", "by wall-mounted sconces", "by stubby dripping candles", "by a small stone hearth in the corner", "by clusters of glowing crystals", "by floating candles casting dancing shadows", "by a large stone fireplace with a crackling fire", "by a few hanging lanters", "by glowing magical glyphs etched into the walls"],
+
+  "magicIntros": ["there is a", "you feel a", "you notice a", "the air seems to"],
+  "magicDescriptors": ["faint", "palpable", "strange", "distinct", "low", "gentle", "unsettling"],
+  "magicNouns": ["tingling", "hum", "vibration", "pressure", "static charge", "thrum of energy", "magic", "aura", "power", "energy"],
+  "magicVerbs": ["thrum", "vibrate", "crackle", "shimmer", "hum", "pulsate", "buzz"],
+  "magicVerbDetails": ["faintly", "gently", "palpably", "with a low energy", "with unseen power", "with magic"],
+
+  "MAGIC_SHOP_VISUAL_DETAILS_BELOW": ["------------------------------------------------------------------------------------------------------------------------"],
+
+ "visualDetailPatterns": ["tapestry", "animatedObject", "creepyJar", "collectionGeneric", "collectionBugs", "shelfDesk", "floorDetail", "floorPuddle", "statue", "ambientClutter"],
+
+  "visualDetail_tapestry_Intros": ["On one wall hangs an illustrious tapestry,", "A large tapestry dominates one wall,", "You notice a faded tapestry,", "A colorful tapestry catches your eye,", "A fine tapestry adorns the wall,", "A grand tapestry is draped on the wall,"],
+  "visualDetail_tapestry_Actions": ["depicting", "showing", "embroidered with", "woven with", "illustrating", "featuring", "portraying", "displaying", "adorned with", "decorated with", "bearing the image of", "emblazoned with"],
+  "visualDetail_tapestry_Subjects": ["bizarre constellation", "map of an unknown land", "great battle", "powerful rune", "inverted tree", "long-forgotten city", "mythical creature", "legendary hero", "sacred grove", "sworling vortex", "dragon burning a village", "serene lanscape", "towering mountain"],
+
+  "visualDetail_animObj_Intros": ["In a nearby corner,", "By a desk,", "You notice", "Amidst the wares"],
+ "visualDetail_animObj_Subjects": [
+    { 
+      "subject": "a quill", 
+      "actions": [
+        "is writing in a ledger by itself",
+        "is floating in the air, twitching slightly",
+        "is angrily scratching out words on a piece of parchment",
+        "is dipping itself into an inkpot repeatedly",
+        "is scribbling strange symbols into a book"
+      ]
+    },
+    { 
+      "subject": "a dusty tome", 
+      "actions": [
+        "is slowly turning its own pages",
+        "is flapping its covers gently, as if breathing",
+        "is hovering an inch off the desk",
+        "is putting itself away on a shelf"
+      ]
+    },
+    { 
+      "subject": "a skull", 
+      "actions": [
+        "seems to be watching you",
+        "is muttering quietly to itself",
+        "has a faint purple light glowing in its eye sockets",
+        "chatters its teeth every few seconds",
+        "turns to face you wherever you move",
+        "is reciting limericks under its breath",
+        "is rattling softly as if it was breathing"
+      ]
+    },
+    { 
+      "subject": "a set of scales", 
+      "actions": [
+        "are balancing ingredients on their own",
+        "are slowly tipping back and forth, despite being empty",
+        "are clattering softly on the counter",
+        "are weighing some seemingly invisible objects",
+        "are adjusting themselves to remain perfectly level",
+        "are rattling lightly as if agitated",
+        "are tipping to one side as if burdened"
+      ]
+    },
+    { 
+      "subject": "an old broom", 
+      "actions": [
+        "is sweeping a small pile of dust into a dustpan",
+        "is standing upright on its bristles, perfectly still",
+        "is trying to sweep a struggling rat out the door",
+        "is sweeping the same spot on the floor repeatedly",
+        "is chasing its own bristles in circles",
+        "is slowly moving across the floor, knocking over small objects",
+        "is darting around the room, narrowly avoiding obstacles"
+      ]
+    },
+    { 
+      "subject": "a mortar and pestle", 
+      "actions": [
+        "is grinding herbs with no one nearby",
+        "is hopping slightly on the counter",
+        "is stirring a glowing, green paste",
+        "is grinding herbs by itself",
+        "is stirring a small, steaming concoction",
+        "is grinding a viscous, blue salve",
+        "is pounding a mixture that emits a faint light"
+      ]
+    }
+  ],
+
+  "visualDetail_jar_Intros": ["On a high shelf sits", "Resting on the shop counter is", "Up on a shelf, you spot"],
+  "visualDetail_jar_Subjects": ["a large jar", "a single, glowing bottle", "a warped beaker", "a sealed vial", "a crystal phial"],
+  "visualDetail_jar_Liquids": ["murky yellow", "pulsing green", "thick, oily black", "swirling blue", "clear, bubbling", "glowing purple", "smoky gray", "shimmering silver", "vivid red", "translucent gold", "iridescent rainbow"],
+  "visualDetail_jar_Objects": ["shriveled eye", "small, clawed hand", "perfectly preserved brain", "group of several loose teeth", "miniature, sleeping kraken", "faintly glowing heart", "tiny dragon", "mummified bat", "floating feather", "miniature skeleton", "tiny insect colony", "small, coiled snake", "miniature humanoid figure", "glowing crystal shard", "strange, twisting root", "pickled flower", "frozen flame", "cluster of cracked fingernails"],
+
+  "visualDetail_collection_Locations": ["Behind the counter", "On the wall", "In a glass case", "Lining a low shelf"],
+  "visualDetail_collection_Subjects_Generic": ["is a neat assortment of shrunken heads", "is a jumble of mismatched bones", "are rows of animal skulls", "is a display of preserved magical herbs", "is a collection of odd trinkets from far-off lands", "is an array of colorful potion bottles", "is a set of ancient coins from forgotten empires", "is a variety of enchanted jewelry pieces", "is a grouping of peculiar fossils", "is a selection of rare feathers from exotic birds", "is a series of small enchanted figurines", "is a lineup of mysterious locked boxes"],
+  "visualDetail_collection_BugPrefix": ["is a collection of pinned", "is a display of preserved", "is an assortment of dried"],
+
+  "visualDetail_shelfDesk_Intros": ["You see", "There is", "The room is dominated by"],
+  "visualDetail_shelfDesk_Subjects": ["towering shelf", "large writing desk", "cluttered workbench", "tall, narrow cabinet", "sturdy wooden table", "wide display case", "heavy oak counter", "rickety bookshelf", "polished mahogany desk"],
+  "visualDetail_shelfDesk_Details": ["packed tight with wands in boxes", "covered in bubbling potions", "stacked high with precarious piles of books", "with a heavy ledger open to a blank page", "strewn with strange tools and metallic parts", "filled with oddly-shaped crystals", "lined with jars of curious ingredients", "holding a variety of enchanted trinkets", "displaying several glowing orbs", "laden with scrolls tied with colored ribbons", "cluttered with half-finished magical constructs", "arranged with various ritual components", "decorated with small statuettes of mythical creatures"],
+
+  "visualDetail_floor_Intros": ["Looking down, you notice", "Looking down, you see", "You notice on the floor"],
+  "visualDetail_floor_Details": ["footprints that lead directly into a wall", "a strange, glowing rune carved into the floorboards", "faint, silvery lines forming a complex circle", "dark stains that look suspiciously like old blood", "small, scurrying shadows that vanish when you look at them", "a small trapdoor, bolted shut", "a scattering of unusual coins", "a series of tiny claw marks", "a patch of floor that seems to ripple slightly", "a faint magical aura lingering just above the surface", "a thin layer of dust disturbed in a circular pattern", "a small pile of glittering dust", "a few scattered bones arranged in a deliberate pattern", "a faint outline of a pentagram drawn in chalk"],
+  
+  "visualDetail_floorPuddle_Intros": ["You notice", "Looking down, you see", "On the floor is"],
+  "visualDetail_floorPuddle_Descriptors": ["a strange", "a glowing", "a bubbling", "a murky", "a viscous", "an oily", "a shimmering", "a thick"],
+  "visualDetail_floorPuddle_Nouns": ["puddle", "slick", "stain", "pool", "patch", "spill"],
+
+  "visualDetail_statue_Intros": ["In the corner stands", "Dominating the room is", "In the center of the shop is", "Against one wall is", "Among the shelves you spot"],
+  "visualDetail_statue_Descriptors": ["a large", "a small, chipped", "an imposing", "a life-sized", "a crude", "a weathered", "a polished", "a grotesque", "a gnarled", "an ornate", "a finely detailed", "a cracked", "a faded"],
+  "visualDetail_statue_Subjects": ["statue", "bust", "carving", "effigy", "figure", "sculpture"],
+
+    "visualDetail_clutter_Intros": ["The shop", "The store", "The room"],
+    "visualDetail_clutter_Details": ["has a lot of rusty tools laying about", "is filled with hanging bunches of dried herbs", "has several taxidermied animals in strange poses", "has dozens of clocks, all ticking out of sync", "is cluttered with half-finished clay golems", "has stacks of unmarked crates everywhere"],
+
+
+
+    "keeperActionPatterns": ["noKeeper", "atCounter", "withCustomer", "generalShop", "personalActivity", "magicActivity"],
+
+  "keeperAction_intros": ["The shopkeeper is", "You see the shopkeeper,"],
+  "keeperAction_intros_noKeeper": ["The shopkeeper is", "The proprietor is", "The owner is"],
+  "keeperAction_noKeeper_actions": ["nowhere to be seen", "not currently in the room", "currently hidden from view", "absent at the moment"],
+
+  "keeperAction_atCounter_locations": ["behind the counter", "at the shop counter"],
+  "keeperAction_atCounter_actions": [
+    "fiddling with a small, brass object",
+    "lazily watching you move around the shop",
+    "rapping {possessive} fingers on the wood",
+    "counting a stack of coins",
+    "polishing a crystal orb",
+    "scribbling in a ledger",
+    "with {possessive} head down, apparently asleep",
+    "staring blankly at the wall",
+    "testing out a small, gnarled wand",
+    "trying to make a tower of small polyhedral dice",
+    "enraptured with an old tome",
+    "carving curved symbols into a wooden staff",
+    "arranging a set of bottles by color"
+  ],
+
+  "keeperAction_withCustomer_intros": ["The shopkeeper is", "The shopkeeper is busy"],
+  "keeperAction_withCustomer_actions": [
+    "haggling with a customer",
+    "explaining the use of an item to a patron",
+    "arguing with a customer",
+    "in a quiet discussion with another customer",
+    "ignoring a customer",
+    "demonstrating a magical item to a patron",
+    "wrapping up a recent purchase for a customer",
+    "taking payment from another customer",
+    "helping a customer find a specific item",
+    "answering questions from a curious patron",
+    "showing a rare item to an interested customer",
+    "negotiating a better deal with a haggling patron",
+    "offering advice to a confused customer",
+    "giving directions to a lost patron",
+    "discussing magical theory with an intrigued guest",
+    "telling a story to a captivated customer"
+  ],
+
+  "keeperAction_generalShop_locations": ["in the corner of the shop", "near a back shelf", "up on a ladder", "in the middle of the room"],
+  "keeperAction_generalShop_actions": [
+    "straightening up some books",
+    "putting out new merchandise",
+    "cleaning a glass display case",
+    "sweeping the floor",
+    "consulting a large tome",
+    "checking inventory on a clipboard",
+    "dusting off a high shelf",
+    "rearranging a display of trinkets",
+    "testing a small magical device",
+    "sculpting a small golem from clay",
+    "rearranging a small stack of scrolls"
+  
+  ],
+
+  "keeperAction_personalActivity_intros": ["The shopkeeper is currently", "You notice the shopkeeper is currently", "The proprietor currently seems to be"],
+  "keeperAction_personalActivity_actions": [
+    "talking to no one in particular",
+    "humming a strange, discordant tune",
+    "reading a thick, leather-bound book",
+    "filling out a large ledger",
+    "muttering to themselves",
+    "staring intently at a small trinket in {possessive} hand",
+    "taking a quick nap in a chair behind the counter",
+    "sketching something in a small notebook"
+  ],
+  
+  "keeperAction_magicActivity_intros": ["The shopkeeper is"],
+  "keeperAction_magicActivity_subjects": ["in the middle of", "currently", "busy"],
+  "keeperAction_magicActivity_actions": [
+    "casting a spell",
+    "practicing a ritual",
+    "enchanting an item",
+    "drawing a glowing rune in the air",
+    "examining a cauldron that's bubbling over"
+  ],
+
+   "keeperGreetingFragments": [
+    
+    "looks your way before turning back to what {subject} {wasWere} doing",
+    "watches you for a moment and then returns to {possessive} work",
+    "welcomes you to {shopName}",
+    "shouts 'Be with you in a moment!' from where {subject} {isAre}",
+    "greets you cheerily with a wave",
+    "nods as you come inside",
+    "gives you a sullen stare",
+    "doesn't seem to notice you enter",
+    "raises a hand in greeting without looking up",
+    "shushes you as you enter, pointing to a complex ritual in progress",
+    "offers a polite, practiced smile",
+    "looks up with a start, as if surprised to see a customer"
+  ],
+
+  "FACADE_DETAILS_BELOW": ["------------------------------------------------------------------------------------------------------------------------"],
+
+  "facade_intros": ["The shop is in", "The building is", "The shop's facade is", "The shop occupies"],
+  "facade_age_descriptors": ["aged", "old and weathered", "newly constructed", "well-maintained", "centuries-old", "positively crumbling", "remarkably pristine"],
+  
+  "facade_height_descriptors": ["a squat, single-story", "a tall, narrow", "a two-story", "a sprawling single-story", "a three-story"],
+  
+  "facade_style_objects": [
+    {
+      "styleTag": "gothic",
+      "descriptions": ["a Gothic structure with pointed arches", "an imposing, Gothic-style building", "a dark, Gothic facade"],
+      "roofs": ["a steep slate roof", "towering spires", "a flat, crenelated roof"],
+      "materials": ["soot-stained stone", "dark, weathered brick", "blackened granite", "basalt bricks"],
+      "details": ["gargoyles", "stainedGlass", "banner"]
+    },
+    {
+      "styleTag": "cottage",
+      "descriptions": ["a homely, rustic cottage", "a quaint, cottage-style building", "a simple, cozy-looking cottage"],
+      "roofs": ["a heavy thatched roof", "a simple shingled roof", "a moss-covered wooden roof"],
+      "materials": ["whitewashed plaster", "fieldstone", "simple timber and wattle"],
+      "details": ["windowBoxes", "climbingIvy", "simpleChimney", "banner"]
+    },
+    {
+      "styleTag": "simple",
+      "descriptions": ["a simple, rustic building", "a plain, timber-framed building", "a nondescript wooden structure",  "a modest, unadorned building"],
+      "roofs": ["a simple wooden roof", "a low, shingled roof", "a basic gabled roof"],
+      "materials": ["timber-framing", "simple wooden planks", "rough-hewn logs"],
+      "details": ["paint", "awning", "plants", "banner"]
+    },
+    {
+      "styleTag": "victorian",
+      "descriptions": ["an ornate Victorian-style building", "a tall, narrow building with Victorian frills", "an elaborate, multi-gabled Victorian structure"],
+      "roofs": ["a complex, gabled roof", "an iron-crested roof", "a mansard roof"],
+      "materials": ["colorful brickwork", "ornate siding", "decorative stone"],
+      "details": ["paint", "banner", "window", "porch", "banner", "climbingIvy"]
+    },
+    {
+      "styleTag": "blockhouse",
+      "descriptions": ["a stark, windowless blockhouse", "a solid, fortified blockhouse", "a grim, square building", "an austere blockhouse", "a fortress-like blockhouse"],
+      "roofs": ["a flat stone roof", "a reinforced roof", "no visible roof"],
+      "materials": ["smooth, dark stone", "cold iron plates", "thick, seamless obsidian"],
+      "details": ["structuralQuirk", "noWindows", "paint", "banner"]
+    },
+    {
+      "styleTag": "renaissance",
+      "descriptions": ["a grand Renaissance-style building", "an elegant building with classical columns", "a symmetrical structure of fine marble"],
+      "roofs": ["a low-pitched tile roof", "a roofline decorated with small statues", "a simple, elegant tiled roof"],
+      "materials": ["polished marble", "smooth, pale stone", "fine stucco work"],
+      "details": ["columns", "archedWindows", "fresco","banner"]
+    },
+    {
+      "styleTag": "halfTimbered",
+      "descriptions": ["a classic half-timbered building", "medieval with an overhanging upper floor", "a Tudor-style building with dark beams", "a charming half-timbered structure", "a traditional half-timbered store front"],
+      "roofs": ["a steeply-pitched gabled roof", "a dark, shingled roof", "a simple tiled roof"],
+      "materials": ["dark timber beams", "whitewashed wattle-and-daub", "herringbone brickwork"],
+      "details": ["jettiedFloor", "windowBoxes", "simpleChimney", "paint", "banner", "window"]
+    },
+    {
+      "styleTag": "romanesque",
+      "descriptions": ["a heavy, Romanesque stone building", "a fortress-like structure with thick walls", "a squat, solid structure with rounded arches"],
+      "roofs": ["a simple, heavy-tiled roof", "a flat stone roof", "a low, conical roof"],
+      "materials": ["rough-cut fieldstone", "thick, heavy granite blocks", "weathered limestone"],
+      "details": ["arrowSlits", "climbingIvy","banner", "window"]
+    },
+    {
+      "styleTag": "ramshackle",
+      "descriptions": ["a ramshackle, leaning structure", "a building of mismatched, scavenged parts", "a run-down, rickety shack"],
+      "roofs": ["a patchwork tin roof", "a roof of broken shingles and tar paper", "a sagging, leaky-looking roof"],
+      "materials": ["scavenged wooden planks", "rusty, corrugated metal", "mismatched brick and stone", "weathered wood", "patched-together materials", "old, warped boards"],
+      "details": ["structuralQuirk", "boardedWindows", "paint", "banner"]
+    }
+  ],
+  
+  "facade_detailPatterns": ["paint", "climbingIvy", "window", "awning", "banner", "plants", "structuralQuirk", "chimney"],
+
+  "facade_paint_intros": ["It has", "The walls of the building are coated with", "The facade is clad in"],
+  "facade_paint_descriptors": ["a fresh coat of", "chipped and peeling", "faded", "brightly pigmented", "weather-beaten", "patchy", "vibrant", "dull", "cracked", "flaking", "rough"],
+  "facade_paint_nouns": ["paint"],
+
+  "facade_detail_climbingIvy_intros": ["Thick", "Patches of", "Gnarled", "Trailing", "Lush", "Twisting", "Dense", "Sparse bits of"],
+  "facade_detail_climbingIvy_nouns": ["ivy", "vines", "moss", "climbing plants", "creeping greenery", "clinging vines", "climbing ivy"],
+  "facade_detail_climbingIvy_actions": ["cover the facade", "cling to the building", "crawl up one side of the building", "frame the doorway", "spread across the roofline", "wind around structure"],
+
+  "facade_window_intros": ["It has", "You notice", "The facade features"],
+  "facade_window_types": ["a large display window", "several small, mullioned windows", "a single, circular window", "boarded-up windows", "windows with stained glass", "tall, narrow windows", "arched windows"],
+  "facade_window_details": ["showcasing a few oddities", "covered in grime", "glowing faintly from within", "shuttered tightly", "cracked and webbed", "with curtains drawn"],
+
+  "facade_awning_intros": ["Above the door,", "Over the entrance", "Sheltering the doorway,", "Extending from the facade,"],
+  "facade_awning_descriptors": ["tattered", "striped", "simple wooden", "faded canvas", "colorful", "weathered", "ornate", "patched"],
+  "facade_awning_nouns": ["awning", "overhang", "canopy"],
+  "facade_awning_actions": ["provides some shade", "sags in the middle", "is decorated with small tassels", "is held up by wrought iron brackets"],
+
+  "facade_banner_intros": ["Pinned across the building is", "Hanging above the entrance is", "Draped over the facade is"],
+  "facade_banner_descriptors": ["colorful", "faded", "silken", "simple cloth", "ornate", "weathered", "hand-painted", "brightly colored", "tattered", "embroidered", "large"],
+  "facade_banner_nouns": ["banner", "ribbon"],
+  "facade_banner_actions": ["proclaiming 'Fine Wares Found Within'", "announcing 'Second Grand Opening'", "depicting a strange symbol", "listing 'Great Deals on Great Goods'", "advertising 'Magical Items for Any Occasion'", "proclaming 'Same Day Enchantments Available'", "declaring '2nd Runner Up in the 9th Annual Magical Shoppe Contest'", "boasting 'Home of the Legendary Elixir of Almost Everlasting Energy'"],
+
+  "facade_plants_intros": ["There are", "Several", "A few"],
+  "facade_plants_descriptors": ["healthy", "dead", "wilted", "strange, glowing", "exotic-looking"],
+  "facade_plants_locations": ["potted plants by the door", "window boxes full of strange herbs", "hanging baskets of black flowers"],
+
+  "facade_quirk_intros": ["The entire building", "You notice the structure"],
+  "facade_quirk_actions": ["is leaning slightly to one side", "seems perfectly symmetrical", "is built at an odd angle to the street", "has several mismatched additions", "seems to have no right angles"],
+
+  "facade_chimney_intros": ["Coming up from the roof is", "Poking from the roof is", "To one side of the building is"],
+  "facade_chimney_descriptors": ["crooked", "tall, brick", "simple stone", "belching"],
+  "facade_chimney_nouns": ["chimney", "smokestack"],
+  "facade_chimney_actions": ["puffing out purple smoke", "that is crumbling at the top", "which is currently silent"],
+  
+  "facade_detail_gargoyles_intros": ["Small", "Leering", "Crouching", "Grotesque"],
+  "facade_detail_gargoyles_nouns": ["gargoyles", "carved figures", "stone beasts"],
+  "facade_detail_gargoyles_actions": ["peer down from the eaves", "are carved into the stone", "watch the street below from the rooftop"],
+
+  "facade_detail_stainedGlass_intros": ["The few windows it has are", "The main window is", "Light filters through"],
+  "facade_detail_stainedGlass_subjects": ["dark stained glass, depicting strange symbols", "intricate stained glass, showing a forgotten battle", "bubbled, purple-hued glass"],
+
+  "facade_detail_windowBoxes_intros": ["There are", "Cheery", "Quaint"],
+  "facade_detail_windowBoxes_descriptors": ["colorful", "wilted", "overgrown"],
+  "facade_detail_windowBoxes_nouns": ["window boxes", "flower boxes"],
+  "facade_detail_windowBoxes_details": ["filled with strange, glowing herbs", "spilling onto the street", "full of dead flowers"],
+  
+  "facade_detail_simpleChimney_intros": ["A", "Poking from the roof is a"],
+  "facade_detail_simpleChimney_descriptors": ["simple stone", "crooked brick", "thin metal"],
+  "facade_detail_simpleChimney_nouns": ["chimney", "smokestack"],
+  "facade_detail_simpleChimney_actions": ["puffing out thin, grey smoke", "which is currently silent", "that looks recently repaired"],
+
+  "facade_detail_porch_intros": ["A", "It features a"],
+  "facade_detail_porch_descriptors": ["small, covered", "rickety wooden", "wrap-around"],
+  "facade_detail_porch_nouns": ["porch", "veranda"],
+  "facade_detail_porch_details": ["with a squeaking floorboard", "cluttered with crates", "with a rocking chair sitting on it"],
+
+  "facade_detail_noWindows_intros": ["The structure has", "You notice there are"],
+  "facade_detail_noWindows_actions": ["no visible windows at all", "only thin arrow-slits instead of windows", "no windows on the ground floor"],
+  "facade_detail_columns_intros": ["The entrance is flanked by", "The facade features", "Holding up the entryway are"],
+  "facade_detail_columns_descriptors": ["two fluted", "several carved", "a pair of imposing marble"],
+  "facade_detail_columns_nouns": ["columns", "pillars"],
+  "facade_detail_columns_details": ["topped with ornate capitals", "that are cracked and worn", "carved to look like coiled serpents"],
+
+  "facade_detail_archedWindows_intros": ["It features", "The windows are", "You notice several"],
+  "facade_detail_archedWindows_descriptors": ["tall", "elegant", "wide", "simple"],
+  "facade_detail_archedWindows_nouns": ["arched windows", "Romanesque-style windows", "rounded archways"],
+
+  "facade_detail_fresco_intros": ["Above the door is", "The main exterior wall features"],
+  "facade_detail_fresco_descriptors": ["faded", "colorful", "partially-peeled", "beautiful"],
+  "facade_detail_fresco_nouns": ["fresco", "mural", "painted scene"],
+  "facade_detail_fresco_details": ["depicting a mythological scene", "that has been damaged by the elements", "of the sky and clouds", "showing a great battle", "of a serene landscape", "illustrating a powerful rune"],
+
+  "facade_detail_jettiedFloor_intros": ["The", "You notice the"],
+  "facade_detail_jettiedFloor_descriptors": ["second", "upper"],
+  "facade_detail_jettiedFloor_nouns": ["floor", "story"],
+  "facade_detail_jettiedFloor_actions": ["is jettied, overhanging the street below", "juts out over the ground floor", "looms over the narrow walkway below"],
+
+
+  "facade_detail_arrowSlits_intros": ["Instead of windows,", "The structure has", "Where windows should be you see only"],
+  "facade_detail_arrowSlits_descriptors": ["a few", "several", "a pair of"],
+  "facade_detail_arrowSlits_nouns": ["narrow arrow slits", "thin vertical slits in the stone", "small, defensive openings"],
+
+  "facade_detail_boardedWindows_intros": ["The windows are", "You notice the"],
+  "facade_detail_boardedWindows_descriptors": ["crudely", "firmly", "haphazardly"],
+  "facade_detail_boardedWindows_actions": ["boarded up", "covered with planks of wood", "nailed shut with mismatched boards"]
+  }

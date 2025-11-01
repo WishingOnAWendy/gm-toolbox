@@ -1,0 +1,70 @@
+{
+  "Jewelry": [
+    {
+      "name": "Ring",
+      "magic_tags": ["protection", "social", "elemental_fire", "divination", "self"],
+      "appearance_templates": [
+        {
+          "tags": ["default", "simple"],
+          "template": "A simple {materials.metal_common} band, warm to the touch."
+        },
+        {
+          "tags": ["default", "gem"],
+          "template": "An old {materials.metal_precious} ring, set with a {materials.gem_common}."
+        },
+        {
+          "tags": ["fire", "ornate", "gem"],
+          "template": "An ornate {materials.metal_precious} ring, set with a {materials.gem_elemental} that seems to glow from within."
+        },
+        {
+          "tags": ["divination", "ornate", "symbol"],
+          "template": "A {materials.metal_precious} ring etched with {magicSymbols.divination}."
+        }
+      ]
+    },
+    {
+      "name": "Amulet",
+      "magic_tags": ["protection", "social", "divination", "healing", "self"],
+      "appearance_templates": [
+        {
+          "tags": ["default", "simple"],
+          "template": "A {materials.wood_common} pendant on a leather cord."
+        },
+        {
+          "tags": ["default", "gem"],
+          "template": "A {materials.metal_common} locket hanging from a fine chain, set with a {materials.gem_common}."
+        }
+      ]
+    }
+  ],
+  "Utility": [
+    {
+      "name": "Bucket",
+      "magic_tags": ["utility", "container", "creation_liquid", "elemental_water"],
+      "appearance_templates": [
+        {
+          "tags": ["default"],
+          "template": "A simple {materials.wood_common} bucket with {materials.metal_common} bands."
+        },
+        {
+          "tags": ["default", "ornate"],
+          "template": "A sturdy {materials.metal_common} pail, surprisingly light and etched with wavy lines."
+        }
+      ]
+    },
+    {
+      "name": "Torch",
+      "magic_tags": ["utility", "light", "elemental_fire", "exploration"],
+      "appearance_templates": [
+        {
+          "tags": ["default"],
+          "template": "A rod of {materials.wood_common} topped with magically-treated cloth."
+        },
+        {
+          "tags": ["fire", "ornate"],
+          "template": "A {materials.metal_precious} sconce holding an ever-burning {materials.gem_elemental}."
+        }
+      ]
+    }
+  ]
+}

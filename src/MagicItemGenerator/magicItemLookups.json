@@ -1,0 +1,41 @@
+{
+ "names": {
+    "prefix": {
+      "default": ["Arcane", "Magical", "Wondrous", "Mystic's"],
+      "warding": ["Warding", "Guarded", "Shielding", "Aegis"],
+      "guarding": ["Guardian's", "Sentinel's", "Defender's"],
+      "defense": ["Defensive", "Barricade's"],
+      "ember": ["Ember", "Searing", "Blazing", "Flame"],
+      "flame": ["Flame", "Fire", "Pyre's"],
+      "pyro": ["Pyro's", "Fire-Heart"],
+      "seeing": ["All-Seeing", "Farsight", "Oracle's"],
+      "vision": ["Vision's", "Seer's", "Third-Eye"],
+      "farsight": ["Farsight", "Distant-Eye"],
+      "endless": ["Endless", "Everflowing", "Plentiful"],
+      "everflowing": ["Everflowing", "Never-Ending"],
+      "spring": ["Spring", "Fountain's"]
+    },
+    "suffix": {
+      "default": ["of Magic", "of the Arcane", "of Power"],
+      "warding": ["of Warding", "of the Minor Guard", "of Protection"],
+      "guarding": ["of the Guardian", "of the Sentinel"],
+      "defense": ["of Defense", "of the Barricade"],
+      "ember": ["of the Blazing Sun", "of Embers", "of Searing"],
+      "flame": ["of the Flame", "of the Inner Fire"],
+      "pyro": ["of the Pyromancer"],
+      "seeing": ["of True Vision", "of the Seer"],
+      "vision": ["of Clear Sight", "of the Vision"],
+      "farsight": ["of Farsight", "of the Oracle"],
+      "endless": ["of the Endless Spring", "of Plenty"],
+      "everflowing": ["of the Everflowing Fount"],
+      "spring": ["of the Spring"]
+    }
+  },
+  
+  "prices": {
+    "common": "a handful of silver coins",
+    "uncommon": "a small purse of gold",
+    "rare": "a substantial sum that might attract attention",
+    "legendary": "a king's ransom or a priceless favor"
+  }
+}

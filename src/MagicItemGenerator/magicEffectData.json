@@ -1,0 +1,67 @@
+{
+  "protection": [
+    {
+      "power": "minor",
+      "usage": ["When worn", "Constantly", "While held"],
+      "effect_core": [
+        "the wearer feels slightly safer",
+        "the item provides a faint aura of protection"
+      ],
+      "effect_detail": [
+        "as if guarded from {threats.minor}.",
+        "granting a sliver of luck against {threats.minor}."
+      ],
+      "name_tags": ["warding", "guarding", "defense", "shell"],
+      "price_tag": "common",
+      "appearance_tags": ["protection", "holy", "simple"]
+    }
+  ],
+  "elemental_fire": [
+    {
+      "power": "minor",
+      "usage": ["Once per day", "With 3 charges (regains 1d3 at dawn)"],
+      "effect_core": [
+        "the user can cast a low-level fire spell",
+        "the item can produce {magicSpells.fire_low}"
+      ],
+      "effect_detail": [
+        "that is hot enough to light a campfire.",
+        "useful for igniting flammable objects."
+      ],
+      "name_tags": ["ember", "flame", "pyro", "searing"],
+      "price_tag": "uncommon",
+      "appearance_tags": ["fire", "elemental", "ornate"]
+    }
+  ],
+  "divination": [
+    {
+      "power": "moderate",
+      "usage": ["Once per day, by concentrating for one minute,"],
+      "effect_core": [
+        "the user can gain a hazy, brief vision",
+        "the item whispers a cryptic clue"
+      ],
+      "effect_detail": [
+        "about a single future event.",
+        "related to a person {subject} is thinking of."
+      ],
+      "name_tags": ["seeing", "vision", "farsight", "oracle"],
+      "price_tag": "rare",
+      "appearance_tags": ["divination", "moon", "stars", "eye"]
+    }
+  ],
+  "creation_liquid": [
+    {
+      "power": "minor",
+      "usage": ["Once per day"],
+      "effect_core": [
+        "the {base_item_name} can magically fill with {liquids.common}.",
+        "the {base_item_name} produces one gallon of {liquids.common}."
+      ],
+      "effect_detail": [""],
+      "name_tags": ["endless", "everflowing", "spring", "plentiful"],
+      "price_tag": "uncommon",
+      "appearance_tags": ["utility", "water", "simple"]
+    }
+  ]
+}

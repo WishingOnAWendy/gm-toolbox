@@ -1,0 +1,169 @@
+{
+  "genders": ["Male", "Female", "Non-binary"],
+  "npcDescriptors": [
+    "Big", "Old", "Clever", "One-Eyed", "Whispering", "Gentle", "Gruff", "Mighty",
+    "Tiny", "Mad", "Silent", "Laughing", "Stinky", "Fat"
+  ],
+  "races": {
+    "Human": {
+      "heightRange": [5.0, 6.5],
+      "ageRanges": { "young": [16, 25], "middle-aged": [26, 50], "old": [51, 80], "venerable": [81, 100] },
+      "skinTones": ["pale white", "fair", "lightly tan", "olive", "brown", "dark brown", "black"],
+      "firstNames_male": ["Alaric", "Balthazar", "Corvus", "Darius", "Elian", "Finnian", "Gideon", "Hadrian", "Icarus", "Jasper", "Kaelen", "Leoric", "Magnus", "Niles", "Orion", "Percival", "Quillan", "Remus", "Silas", "Theron"],
+      "firstNames_female": ["Ariadne", "Beatrix", "Cerys", "Delilah", "Elara", "Fiona", "Gwendolyn", "Helena", "Isolde", "Juno", "Kaelia", "Lyra", "Morgana", "Nadia", "Ophelia", "Persephone", "Quintessa", "Rowena", "Seraphina", "Thalia"],
+      "firstNames_neutral": ["Arden", "Ashe", "Bryn", "Cael", "Devin", "Ellis", "Flynn", "Gray", "Hollis", "Indigo", "Jules", "Kai", "Larkin", "Merrin", "Nyx", "Orin", "Perrin", "Quinn", "Rowan", "Sage"],
+      "lastNames": ["Blackwood", "Rothschild", "Volkov", "Hawthorne", "St. Clair", "Morneau", "Vane", "Ashford", "Cromwell", "Pendleton", "Sable", "Nightshade", "Silverleaf", "Ironfist", "Stonebreaker", "Shadowend", "Quill", "Grimworth", "Moonbrook", "Stormwind"]
+    },
+    "Elf": {
+      "heightRange": [5.5, 6.5],
+      "ageRanges": { "young": [80, 150], "middle-aged": [151, 300], "old": [301, 500], "venerable": [501, 750] },
+      "skinTones": ["alabaster", "pale", "faintly blue-hued", "lightly tan", "coppertone", "soft gray"],
+      "firstNames_male": ["Aelar", "Elros", "Faelar", "Hador", "Ithil", "Loris", "Mithral", "Nael", "Orophin", "Rael"],
+      "firstNames_female": ["Amara", "Elara", "Galadriel", "Ithiliel", "Lyra", "Meriel", "Nyliana", "Orla", "Sariel", "Talia"],
+      "firstNames_neutral": ["Aerin", "Elor", "Illyr", "Lin", "Nara", "Rin", "Sael", "Val", "Zin"],
+      "lastNames": ["Moonwhisper", "Sunstrider", "Evenwood", "Starflower", "Silverleaf", "Shadowgleam", "Swiftwind"]
+    },
+    "Dwarf": {
+      "heightRange": [4.0, 5.0],
+      "ageRanges": { "young": [40, 70], "middle-aged": [71, 150], "old": [151, 250], "venerable": [251, 350] },
+      "skinTones": ["ruddy", "earthy brown", "deep tan", "pale", "grayish", "ashen"],
+      "firstNames_male": ["Bofur", "Dwalin", "Fili", "Gloin", "Kili", "Nori", "Oin", "Ori", "Thorin", "Balin"],
+      "firstNames_female": ["Astrid", "Bruna", "Dagnir", "Elsa", "Gerta", "Helga", "Ingrid", "Lif", "Runa", "Sif"],
+      "firstNames_neutral": ["Borin", "Dagnis", "Gim", "Hild", "Runi", "Tor", "Vala"],
+      "lastNames": ["Ironfist", "Stonebeard", "Deepdelver", "Anvilmar", "Goldhand", "Grumblegore", "Hammerfall"]
+    },
+    "Orc": {
+      "heightRange": [6.0, 7.0],
+      "ageRanges": { "young": [12, 18], "middle-aged": [19, 35], "old": [36, 50], "venerable": [51, 70] },
+      "skinTones": ["gray", "green", "gray-green", "dark green", "pale, ashy green", "brownish-gray"],
+      "firstNames_male": ["Grom", "Thrag", "Urzog", "Drak", "Krell", "Ghor", "Murg", "Snar", "Zog", "Grishnakh"],
+      "firstNames_female": ["Bagra", "Grona", "Morga", "Shag", "Ura", "Zorga", "Durka", "Grat", "Snaf"],
+      "firstNames_neutral": ["Grak", "Rog", "Snarl", "Tusk", "Zor", "Mok"],
+      "lastNames": ["Skullcrusher", "Bloodfist", "Ironjaw", "Greataxe", "Tusksnapper", "Ragetooth", "Deathgrip"]
+    },
+    "Goblin": {
+      "heightRange": [3.0, 4.0],
+      "ageRanges": { "young": [8, 12], "middle-aged": [13, 25], "old": [26, 40], "venerable": [41, 50] },
+      "skinTones": ["green", "yellow-green", "brownish-green", "grayish", "yellow", "orange-hued"],
+      "firstNames_male": ["Stik", "Zib", "Gorp", "Flik", "Nott", "Pip", "Droop", "Squee"],
+      "firstNames_female": ["Snik", "Gleep", "Zorp", "Eek", "Yip", "Nix", "Sproot", "Griz"],
+      "firstNames_neutral": ["Gib", "Zit", "Kleb", "Sprog", "Nixle", "Yorp"],
+      "lastNames": ["Gearsnagger", "Pockfester", "KnuckleShiv", "GutterGulp", "Foulfoot", "StabWort", "Muddigger"]
+    },
+    "Halfling": {
+      "heightRange": [2.8, 3.5],
+      "ageRanges": { "young": [20, 30], "middle-aged": [31, 60], "old": [61, 100], "venerable": [101, 150] },
+      "skinTones": ["fair", "ruddy", "tan", "light brown"],
+      "firstNames_male": ["Milo", "Pippin", "Samwise", "Frodo", "Togo", "Bungo", "Lotho", "Rosco"],
+      "firstNames_female": ["Poppy", "Rose", "Marigold", "Bell", "Ruby", "Esmerelda", "Daisy", "Lobelia"],
+      "firstNames_neutral": ["Pip", "Merry", "Cora", "Reed", "Tilly", "Rowan"],
+      "lastNames": ["Goodbarrel", "Thistlewood", "Proudfoot", "Greenbottle", "Quickstep", "Underbough", "Hilltopple"]
+    },
+    "Gnome": {
+      "heightRange": [3.0, 3.8],
+      "ageRanges": { "young": [30, 50], "middle-aged": [51, 150], "old": [151, 250], "venerable": [251, 350] },
+      "skinTones": ["tan", "brown", "grayish", "pale", "ruddy"],
+      "firstNames_male": ["Alston", "Bimp", "Fiz", "Gimbal", "Jeb", "Nib", "Orryn", "Wrenn", "Zook"],
+      "firstNames_female": ["Bree", "Elly", "Joy", "Loop", "Nissa", "Pippin", "Trixie", "Wren", "Zanna"],
+      "firstNames_neutral": ["Bin", "Fizzle", "Glim", "Jip", "Sprocket", "Tock", "Wick", "Zin"],
+      "lastNames": ["Gearspinner", "Fizzlebang", "Cogsworthy", "Sparktinker", "Glimmerstone", "Quickwhistle"]
+    }
+  },
+  "heightDescriptors": {
+    "tall": ["towering", "lanky", "imposingly tall", "gangly", "spindly"],
+    "short": ["short", "diminutive", "squat", "compact", "stout", "stubby"],
+    "average": ["of average height", "unremarkable in stature", "about average", "of medium height"]
+  },
+  "weightDescriptors": {
+    "thin": ["rail-thin", "gaunt", "slender", "lithe", "emaciated", "wispy", "skinny"],
+    "average": ["of average build", "well-proportioned", "nondescript", "fit"],
+    "heavy": ["heavyset", "rotund", "stocky", "portly", "plump", "fat", "corpulent"],
+    "muscular": ["broad-shouldered", "muscular", "brawny", "built like a bull", "wiry", "well-defined"]
+  },
+  "faceShapes": ["round", "angular", "sharp-featured", "oval", "square-jawed", "long", "heart-shaped"],
+  "eyeColors": ["blue", "bright blue", "green", "brown", "dark brown", "hazel", "grey", "steely grey", "black", "violet", "amber", "pale blue", "red", "emerald green"],
+  "hairColors": ["black", "brown", "dark brown", "blonde", "golden", "red", "white", "silver", "grey", "auburn", "blue", "strawberry blonde", "sandy"],
+  "hairStyles": {
+    "male": ["short and bristly hair", "shaved hair", "hair in tight military cut", "tonsured hair", "hair in a messy topknot", "wild and unkempt hair", "greasy and stringy hair", "bald", "long and flowing hair", "braided hair", "slicked back hair"],
+    "female": ["long and flowing hair", "hair in a neat bun", "hair in a messy topknot", "wild and unkempt hair", "greasy and stringy hair", "hair with a stylish side-shave", "hair put in intricate braids", "hair in a short, practical bob", "shaved hair", "hair in a simple ponytail"]
+  },
+  "beardStyles": {
+    "male": ["a long, braided beard", "a short, neat beard", "a scraggly goatee", "impressive mutton chops", "a five-o'clock shadow", "a wispy mustache", "a thick, bushy beard"],
+    "female": ["none"],
+    "non-binary": ["none", "a five-o'clock shadow", "a neat, trimmed beard", "a small goatee"]
+  },
+  "bodyDetails": ["a long scar over one eye", "a missing left ring finger", "a slightly hunched back", "a face full of freckles", "a network of tattoos covering their arms", "hairy arms and hands", "a noticeable limp", "burn scars on their neck", "a simple, non-magical tattoo", "a missing tooth", "piercing, watchful eyes", "a blank, thousand-yard stare", "calloused hands", "delicate, slender fingers", "a perpetually-furrowed brow", "a nervous twitch", "a booming, hearty laugh"],
+  "outfit": {
+    "headwear": {
+      "neutral": ["a tall, pointed wizard's hat", "a simple skullcap", "a wide-brimmed hat", "a pair of round spectacles", "a pair of half-moon glasses", "an eyepatch", "a leather headband", "a filthy bandana", "a metal circlet", "nothing"]
+    },
+    "torso": {
+      "male": ["a fine silk shirt", "a heavy leather jacket", "a fancy doublet", "a chainmail shirt (underneath)"],
+      "female": ["an embroidered vest", "a practical blouse", "a silk bodice"],
+      "neutral": ["a simple linen tunic", "a stained apron", "a worn-out wool robe", "a simple smock"]
+    },
+    "legs": {
+      "male": ["durable leather pants", "stained breeches", "a simple kilt"],
+      "female": ["a long, flowing skirt", "a practical, patched skirt"],
+      "neutral": ["simple wool trousers", "baggy shorts", "robes that cover their legs"]
+    },
+    "feet": {
+      "neutral": ["sturdy leather boots", "simple sandals", "pointy-toed shoes", "bare feet", "dirty foot-wrappings", "felt slippers", "heavy iron-toed boots"]
+    },
+    "accessories": {
+      "female": ["a jeweled tiara", "a single gold earring", "a silver locket"],
+      "male": ["a heavy-tooled leather belt", "a necklace of animal teeth"],
+      "neutral": ["a belt with many pouches", "a simple silver ring", "a colorful silk scarf", "a simple rope belt", "several leather bracelets", "a jeweled amulet"]
+    }
+  },
+  "livingStatus": {
+    "meager": {
+      "name": "meager",
+      "money": ["a few copper pieces", "an IOU note", "pocket lint", "one dented silver piece"],
+      "trinkets": ["a smooth river stone", "a button", "a bent nail", "a piece of string", "a chicken feather"]
+    },
+    "gettingBy": {
+      "name": "getting by",
+      "money": ["a small pouch of silver", "a mix of silver and copper", "a handful of silver coins"],
+      "trinkets": ["a decent pocket knife", "a small mirror", "a key", "a whetstone", "a small, carved wooden animal"]
+    },
+    "comfortable": {
+      "name": "comfortable",
+      "money": ["a heavy purse of silver", "a few gold pieces mixed with silver", "a signed letter of credit for a small amount"],
+      "trinkets": ["a gold signet ring", "a small, jeweled box", "a silver locket", "a pair of loaded dice"]
+    },
+    "wealthy": {
+      "name": "wealthy",
+      "money": ["a heavy pouch of gold", "several large gold coins", "a velvet purse filled with gems"],
+      "trinkets": ["a deed to a small property", "a magical-looking amulet", "a finely-made spyglass", "a silk handkerchief"]
+    }
+  },
+  "personality": {
+    "traits": ["kind and patient", "shrewd and calculating", "incurably talkative", "mostly silent and watchful", "a quick and convincing liar", "gruff but well-meaning", "cheerful and optimistic", "paranoid and jumpy", "lazy and apathetic", "arrogant and dismissive", "curious and inquisitive", "deeply superstitious"],
+    "stressResponse": ["becomes very quiet", "snaps at people", "fidgets nervously", "speaks very rapidly", "laughs inappropriately", "starts cleaning obsessively", "becomes very sarcastic"],
+    "calmResponse": ["hums a quiet tune", "speaks slowly and calmly", "smiles often", "taps their fingers rhythmically", "whittles a piece of wood", "seems half-asleep"]
+  },
+"voice": {
+    "descriptions_male": ["a deep and gruff baritone", "a gravelly whisper", "a booming baritone", "a reedy tenor", "slow and deliberate", "monotone and flat"],
+    "descriptions_female": ["a light and airy soprano", "a whimsical and sing-song voice", "a smooth, alto whisper", "a clear, melodic voice", "quick and excited", "nasally and high-pitched"],
+    "quirks": ["a slight stutter", "a noticeable lisp", "a strong, unplaceable accent", "speaks very formally", "uses 'uh' and 'um' a lot", "giggles at their own jokes", "refers to themself in the third person", "never makes eye contact", "stares intently", "has a hacking cough", "snorts when they laugh"]
+  },
+  "history": {
+    "lifeEvents": [
+      { "event": "Used to be a sailor until", "outcome": "they lost an eye in a storm." },
+      { "event": "Studied at a mage's tower but", "outcome": "they were expelled for a minor (but messy) spell." },
+      { "event": "Grew up on a farm and", "outcome": "they left to seek their fortune in the big city." },
+      { "event": "Was a city guard for a time but", "outcome": "they retired after a bad injury to their leg." },
+      { "event": "Inherited this shop from", "outcome": "a mysterious, long-lost relative." },
+      { "event": "Won this shop in", "outcome": "a game of cards with a demon." },
+      { "event": "Was a failed adventurer who", "outcome": "decided selling magic was safer than using it." },
+      { "event": "Is a disgraced noble, hiding out as", "outcome": "a simple shopkeeper to avoid their family." }
+    ]
+  },
+  "relationships": {
+    "status": ["Married", "Widowed", "Divorced", "Single, and happy", "Single, and looking", "In a complicated relationship"],
+    "family": ["No living family", "Parents are alive and well", "Has two rowdy siblings", "Is estranged from their family", "Has several young children", "Lives with their elderly mother", "Is constantly visited by an annoying cousin"],
+    "friends": ["Has a few close friends", "Knows everyone in town", "Is a total loner", "Has a talking pet", "Their only friend is a local stray dog"]
+  },
+  "occupations": ["Blacksmith", "Alchemist", "Herbalist", "Tailor", "Innkeeper", "Guard", "Baker", "Butcher", "Noble", "Priest", "Scoundrel", "Farmer"]
+}
