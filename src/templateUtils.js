@@ -11,12 +11,11 @@ function resolveKey(key) {
     const keys = key.split('.'); // e.g., "materials.metal_common" -> ["materials", "metal_common"]
     let currentLevel = genericLists;
 
-    // Loop through the keys to "walk" the object
+    // Loop through the keys
     for (const k of keys) {
       if (currentLevel && typeof currentLevel === 'object' && k in currentLevel) {
         currentLevel = currentLevel[k];
       } else {
-        // original placeholder for debugging
         return `{${key}}`;
       }
     }
@@ -25,7 +24,6 @@ function resolveKey(key) {
     if (Array.isArray(currentLevel)) {
       return getRandomElement(currentLevel);
     } else {
-      // value wasn't an array
       return currentLevel.toString();
     }
   } catch (e) {
@@ -36,18 +34,23 @@ function resolveKey(key) {
 
 /**
  * Finds and replaces all {key.subkey} placeholders in a string.
- * @param {string} templateString - The string with placeholders (e.g., "{materials.metal_common}").
+ * @param {string} templateString - The string with placeholders (e.g., "{materials.metal_common}" or "{firstName}").
+ * @param {object} [context={}] - An object of specific, local keys to replace first.
  * @returns {string} The formatted string.
  */
-export function resolveTemplateString(templateString) {
+export function resolveTemplateString(templateString, context = {}) {
   if (!templateString) return "";
   
-  // regex finds all instances of {key.subkey}, {key.subkey.subsubkey}, etc.
-  const regex = /{(\S+)}/g;
-
+  // regex finds all instances of {key.subkey}, {key}, etc.
+  const regex = /{(\S+?)}/g;
   return templateString.replace(regex, (match, key) => {
-    // match is the full string, e.g., "{materials.metal_common}"
-    // key is just the path, e.g., "materials.metal_common"
+    // Check if the key exists in the local context object
+    // use simple key (e.g., "firstName") not "{firstName}" in the context object
+    if (context.hasOwnProperty(key)) {
+      return context[key];
+    }
+    
+    // try to resolve it from genericLists (e.g., "materials.metal_common")
     return resolveKey(key);
   });
 }

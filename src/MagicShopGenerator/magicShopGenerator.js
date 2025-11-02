@@ -6,7 +6,8 @@ import { generateNPC } from '../npcGenerator.js';
 import { generateVisualDetailSentence } from './magicVisualDetailGenerator.js';
 import { generateShopkeeperAction } from './magicShopkeeperActionGenerator.js';
 import { generateFacadeDetails } from './magicFacadeGenerator.js';
-import { formatNPCTemplate } from '../npcUtils.js';
+import { createNpcContext } from '../npcUtils.js';
+import { resolveTemplateString } from '../templateUtils.js';
 import { generateMagicItem } from '../MagicItemGenerator/magicItemGenerator.js';
 
 // --- Helper: Entrance  ---
@@ -306,7 +307,8 @@ function generateLocationSentence() {
   return `The shop is ${locationContextIntro} ${contextDetailPhrase}.`;
 }
 
-// --- MAIN FACTORY FUNCTION ---
+
+// --- MAIN FACTORY FUNCTION (REWORKED) ---
 export function generateNewMagicShop() {
   let outsideSentences = [];
   let insideSentences = [];
@@ -316,6 +318,12 @@ export function generateNewMagicShop() {
 
   // --- Generate Name ---
   const { displayName: shopName, nameAnimal } = generateShopName(npc);
+  
+  // --- Create Master Context Object ---
+  // This will hold all our template keys
+  const npcContext = createNpcContext(npc);
+  const shopContext = { "shopName": shopName };
+  const masterContext = { ...npcContext, ...shopContext };
 
   // --- Location Context ---
   outsideSentences.push(generateLocationSentence());
@@ -340,31 +348,39 @@ export function generateNewMagicShop() {
 
   // --- Visual Detail (interior) ---
   if (Math.random() < 1) {
-    const visualDetail = generateVisualDetailSentence();
+    // Pass the npc object so the generator can use npc keys if it wants to
+    const visualDetail = generateVisualDetailSentence(npc);
     insideSentences.push(visualDetail);
   }
 
   // --- Shopkeeper Action ---
-  // action object (pattern + sentence)
-  const { pattern: keeperPattern, sentence: keeperActionSentence } = generateShopkeeperAction();
+  const { pattern: keeperPattern, sentence: keeperActionTemplate } = generateShopkeeperAction();
+  // Resolve the action template using our new engine
+  const keeperActionSentence = resolveTemplateString(keeperActionTemplate, masterContext);
+  insideSentences.push(keeperActionSentence);
 
-  insideSentences.push(formatNPCTemplate(keeperActionSentence, npc, shopName));
+  // --- Shopkeeper Intro ---
   const introOptions = ["The shopkeeper", "The store owner", "The shopkeep", "The owner of this shop"];
-  const intro = getRandomElement(introOptions);
-  
   const descOptions = [npc.age.descriptor, npc.physical.heightDescriptor, npc.physical.weightDescriptor];
   const descriptor = getRandomElement(descOptions);
   
-  // "[NPC_NAME]" replace with a Link component in React
-  const keeperIntro = `${intro} is [NPC_NAME], ${getArticle(descriptor)} ${descriptor} ${ensureLowercase(npc.gender)} ${npc.race}.`;
+  // Add these specific values to our context
+  const introContext = {
+    ...masterContext,
+    "intro": getRandomElement(introOptions),
+    "descriptor": descriptor,
+    "articleDescriptor": getArticle(descriptor)
+  };
+  
+  const introTemplate = getRandomElement(shopFragments.keeperIntro); // <-- Get template from JSON
+  const keeperIntro = resolveTemplateString(introTemplate, introContext); // <-- Resolve it
 
+  // --- Shopkeeper Greeting ---
   let keeperGreeting = "";
   if (keeperPattern !== 'noKeeper') {
-
     const greetingTemplate = getRandomElement(shopFragments.keeperGreetingFragments);
-
-    const filledGreeting = formatNPCTemplate(greetingTemplate, npc, shopName);
-    
+    // Resolve the greeting template
+    const filledGreeting = resolveTemplateString(greetingTemplate, masterContext);
     keeperGreeting = `${npc.name.firstName} ${filledGreeting}.`;
   } else {
     const absence = keeperActionSentence.split(' is ')[1] || "is not here.";
@@ -383,6 +399,7 @@ export function generateNewMagicShop() {
     .filter(s => s && s.length > 1 && s !== '.')
     .join(' ');
 
+  // --- Generate Items ---
   const itemsInShop = [];
   const itemCount = getRandomIntInRange(1, 3);
   for (let i = 0; i < itemCount; i++) {
@@ -394,7 +411,7 @@ export function generateNewMagicShop() {
     name: shopName,
     outside: outsideDescription,
     inside: insideDescription,
-    keeperIntro: keeperIntro, 
+    keeperIntro: keeperIntro, // <-- Pass the new resolved string
     keeperGreeting: keeperGreeting,
     items: itemsInShop
   };

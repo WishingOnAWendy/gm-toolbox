@@ -1,6 +1,6 @@
 {
   "materials_stone": ["stone", "rock", "carved stone", "granite", "basalt", "marble", "limestone", "slate", "sandstone", "onyx", "quartz", "cobblestone"],
-  "materials_wood": ["wood", "oak", "pine", "weathered wood", "darkwood", "driftwood", "mahogany", "maple", "cedar", "ash", "birch", "teak", "spruce"],
+  "materials_wood": ["wood", "oak", "pine", "weathered wood", "darkwood", "driftwood", "mahogany", "maple", "cedar", "ash", "birch", "teak", "spruce", "willow", "cherry wood", "walnut", "yew", "ebony"],
   "smellNouns": ["citrus", "copper", "iron", "dried herbs", "cinnamon", "mint", "rosemary", "ginger", "basil", "sweat", "dust", "old books", "old parchment", "ozone", "brimstone", "sea salt", "wet stone", "mold", "incense", "rose", "pumpkin", "raw wood", "sandalwood", "vanilla", "lavender", "jasmine", "sage", "rot", "flowers", "ink", "fresh paint", "chocolate", "smoke", "leather", "freshly cut grass", "pine", "earth", "moss", "spices", "honey", "tar", "rubber", "oil", "sulfur", "fresh linens", "ale", "tea", "jasmine", "burnt sugar", "damp wool", "soap"],
   "colors": ["red",
   "crimson",
@@ -319,37 +319,54 @@
 },
 
 "materials": {
-    "metal_common": ["iron", "steel", "bronze", "copper"],
+    "metal_common": ["iron", "steel", "bronze", "copper", "brass", "tin", "pewter", "nickel", "zinc", "lead"],
     "metal_precious": ["silver", "gold", "platinum"],
-    "metal_rare": ["mithril", "adamantine"],
-    "wood_common": ["oak", "pine", "yew", "maple"],
-    "wood_rare": ["ebony", "petrified wood", "heartwood"],
-    "stone_common": ["granite", "marble", "obsidian"],
-    "gem_common": ["quartz", "agate", "onyx", "bloodstone"],
-    "gem_rare": ["ruby", "emerald", "sapphire", "diamond"],
-    "gem_elemental": ["fire opal", "sunstone", "aquamarine", "moonstone"]
+    "metal_rare": ["mithril", "adamantine", "orichalcum"],
+    "wood_common": ["oak", "pine", "yew", "maple", "birch", "ash", "chestnut", "willow", "poplar", "cedar", "spruce", "fir", "hemlock", "hickory", "elm", "sycamore"],
+    "wood_rare": ["ebony", "petrified wood", "heartwood", "darkwood", "ghostwood"],
+    "stone_common": ["granite", "marble", "obsidian", "limestone", "sandstone", "basalt", "slate", "quartzite"],
+    "gem_common": ["quartz", "agate", "onyx", "bloodstone", "carnelian", "jasper", "amethyst", "garnet", "citrine", "peridot", "topaz", "tourmaline", "zircon"],
+    "gem_rare": ["ruby", "emerald", "sapphire", "diamond", "alexandrite", "spinel", "tanzanite", "jade", "opal", "pearl"],
+    "gem_elemental": ["fire opal", "sunstone", "aquamarine", "moonstone", "amber", "earth pearl", "wind quartz"],
+    "cloth_common": ["wool", "linen", "cotton", "burlap", "hemp cloth", "broadcloth", "haircloth", "flax cloth"]
   },
   
   "magicSymbols": {
-    "protection": ["a shield", "a closed eye", "a high wall"],
-    "fire": ["a flame", "a stylized sun", "a rising phoenix"],
+    "protection": ["a shield", "a closed eye", "a high wall", "a protective knot", "a guardian beast", "a warding rune", "a fortress"],
+    "fire": ["a flame", "a stylized sun", "a rising phoenix", "a burning ember", "a dragon", "a stylized flame"],
     "divination": ["an open eye", "a crescent moon", "a star map"],
-    "utility": ["a hand", "a key", "a knot"]
+    "utility": ["a hand", "a key", "a knot"],
+    "water": ["waves", "fish", "stylized waves", "stylized water droplets", "splashing water", "curling waves", "gentle streams", "swirling water"]
   },
   
   "liquids": {
-    "common": ["clean water", "ale", "wine", "milk"],
-    "uncommon": ["non-flammable oil", "glowing liquid", "viscous ooze"]
+    "common": ["clean water", "cheap ale", "wine", "milk", "saltwater"],
+    "uncommon": ["non-flammable oil", "viscous ooze", "fine ale"]
   },
   
   "threats": {
-    "minor": ["minor hexes", "the evil eye", "a sudden fright"],
+    "minor": ["minor illnesses", "the evil eye", "a sudden fright"],
     "moderate": ["an arrow", "a single blow", "a low-level spell"]
   },
 
   "magicSpells": {
     "fire_low": ["a jet of flame", "a spray of embers", "a scorching ray"],
     "wind_mid": ["a powerful gust of wind", "a swirling vortex", "a blast of air"]
+  },
+  "itemHistory": {
+    "creators": ["an ancient elven artificer", "a reclusive wizard", "a mad gnome tinkerer", "a blind oracle", "a disgraced royal enchanter", "a cabal of shadow mages", "a legendary enchanter"],
+    "adjectives": ["forgotten", "cursed", "legendary", "notorious", "humble", "failed", "disgraced", "renowned"],
+    "owners": ["hero", "villain", "apprentice", "king", "queen", "soldier", "adventurer", "hermit", "scholar", "thief", "noble", "merchant", "pirate", "explorer", "alchemist", "ranger", "druid", "cleric", "paladin", "sorcerer", "warlock", "bard", "monk", "assassin"],
+    "locations": ["a lost city", "an ancient tomb", "a high tower", "a deep forge", "a noble's collection", "a dragon's hoard", "a king's vault", " a druidic grove", "a sunken temple"],
+    "events": ["a great battle", "a failed ritual", "a royal coronation", "a desperate last stand", "a magical pact"]
+  },
+  "curse": {
+    "sensations": ["ice-cold", "prickly", "strangely heavy", "unsettlingly light", "vibrating faintly"],
+    "emotions": ["paranoia", "dread", "irrational anger", "overwhelming sadness", "unshakeable fear", "a false sense of confidence"],
+    "sounds": ["faint whispers", "a low thrum", "a soft scratching sound", "a distant, crying child", "a quiet, discordant tune"],
+    "sights": ["brief flickers of movement", "shadows that seem too long", "faces in reflections", "glowing sigils that fade", "a momentary glimpse of a terrible beast"],
+    "subjects": ["beasts", "the undead", "shadows", "spiders", "rats", "crows", "nobility", "magic-users"],
+    "heat": ["unsettlingly warm", "letting off waves of heat", "painfully warm"]
   }
 }
 

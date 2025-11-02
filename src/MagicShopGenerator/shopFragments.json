@@ -207,9 +207,18 @@
   "visualDetail_statue_Subjects": ["statue", "bust", "carving", "effigy", "figure", "sculpture"],
 
     "visualDetail_clutter_Intros": ["The shop", "The store", "The room"],
-    "visualDetail_clutter_Details": ["has a lot of rusty tools laying about", "is filled with hanging bunches of dried herbs", "has several taxidermied animals in strange poses", "has dozens of clocks, all ticking out of sync", "is cluttered with half-finished clay golems", "has stacks of unmarked crates everywhere"],
-
-
+    "visualDetail_clutter_Details": [
+    "has a lot of rusty tools laying about",
+    "is filled with hanging bunches of dried {smellNouns}",
+    "has several taxidermied animals in strange poses",
+    "has dozens of clocks, all ticking out of sync",
+    "is cluttered with half-finished clay golems",
+    "has stacks of unmarked crates everywhere",
+    "A crate of {materials.wood_common} from {firstName}'s homeland is propped by the door."
+  ],
+"keeperIntro": [
+      "The {intro} is [NPC_NAME], {articleDescriptor} {descriptor} {gender} {race}."
+    ],
 
     "keeperActionPatterns": ["noKeeper", "atCounter", "withCustomer", "generalShop", "personalActivity", "magicActivity"],
 

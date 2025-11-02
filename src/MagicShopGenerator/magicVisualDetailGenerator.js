@@ -1,10 +1,16 @@
 import { getRandomElement, getArticle, pluralize } from '../randomUtils.js';
 import shopFragments from './shopFragments.json';
 import genericLists from '../genericLists.json';
+import { resolveTemplateString } from '../templateUtils.js'; 
+import { createNpcContext } from '../npcUtils.js'; 
 
-export function generateVisualDetailSentence() {
+export function generateVisualDetailSentence(npc = null) { 
   const patterns = shopFragments.visualDetailPatterns || ['tapestry'];
   const pattern = getRandomElement(patterns);
+
+  // Create a context object, even if npc is null
+  const context = npc ? createNpcContext(npc) : {};
+  let template = "Looking around, shelves overflow with curious objects."; 
 
   try {
     switch (pattern) {
@@ -13,14 +19,15 @@ export function generateVisualDetailSentence() {
         const action = getRandomElement(shopFragments.visualDetail_tapestry_Actions);
         
         let subject = "";
-        // 50/50 chance to pull a generic subject or a random animal
         if (Math.random() < 0.5) {
           subject = getRandomElement(shopFragments.visualDetail_tapestry_Subjects);
         } else {
-          // Flatten all animal arrays into one big list
           const allAnimals = Object.values(genericLists.animals || {}).flat().filter(Boolean);
           subject = getRandomElement(allAnimals.length ? allAnimals : ["dragon"]);
         }
+        
+        // Note: We use a simple string here, not a template.
+        // If we wanted to, we could make the subject a template key like {animals.birds}
         return `${intro} ${action} ${getArticle(subject)} ${subject}.`;
       }
       
@@ -31,7 +38,9 @@ export function generateVisualDetailSentence() {
         const subject = chosenGroup.subject || "a strange object";
         const action = getRandomElement(chosenGroup.actions || ["is doing something magical"]);
         
-        return `${intro} ${subject} ${action}.`;
+        // This template *could* have keys, so we resolve it
+        template = `${intro} ${subject} ${action}.`;
+        break;
       }
       
       case 'creepyJar': {
@@ -39,33 +48,39 @@ export function generateVisualDetailSentence() {
         const subject = getRandomElement(shopFragments.visualDetail_jar_Subjects);
         const liquid = getRandomElement(shopFragments.visualDetail_jar_Liquids);
         const object = getRandomElement(shopFragments.visualDetail_jar_Objects);
-        return `${intro} ${subject}, containing ${getArticle(liquid)} ${liquid} liquid with ${getArticle(object)} ${object} floating inside.`;
+        
+        template = `${intro} ${subject}, containing ${getArticle(liquid)} ${liquid} liquid with ${getArticle(object)} ${object} floating inside.`;
+        break;
       }
       
       case 'collectionGeneric': {
         const location = getRandomElement(shopFragments.visualDetail_collection_Locations);
         const subject = getRandomElement(shopFragments.visualDetail_collection_Subjects_Generic);
-        return `${location} ${subject}.`;
+        template = `${location} ${subject}.`;
+        break;
       }
       
       case 'collectionBugs': {
         const location = getRandomElement(shopFragments.visualDetail_collection_Locations);
         const prefix = getRandomElement(shopFragments.visualDetail_collection_BugPrefix);
         const bug = getRandomElement(genericLists.animals.bugs || ["butterflies"]);
-        return `${location} ${prefix} ${pluralize(bug)}.`;
+        template = `${location} ${prefix} ${pluralize(bug)}.`;
+        break;
       }
 
       case 'shelfDesk': {
         const intro = getRandomElement(shopFragments.visualDetail_shelfDesk_Intros);
         const subject = getRandomElement(shopFragments.visualDetail_shelfDesk_Subjects);
         const detail = getRandomElement(shopFragments.visualDetail_shelfDesk_Details);
-        return `${intro} ${getArticle(subject)} ${subject} ${detail}.`;
+        template = `${intro} ${getArticle(subject)} ${subject} ${detail}.`;
+        break;
       }
       
       case 'floorDetail': {
         const intro = getRandomElement(shopFragments.visualDetail_floor_Intros);
         const detail = getRandomElement(shopFragments.visualDetail_floor_Details);
-        return `${intro} ${detail}.`;
+        template = `${intro} ${detail}.`;
+        break;
       }
       
       case 'floorPuddle': {
@@ -73,7 +88,8 @@ export function generateVisualDetailSentence() {
         const desc = getRandomElement(shopFragments.visualDetail_floorPuddle_Descriptors);
         const noun = getRandomElement(shopFragments.visualDetail_floorPuddle_Nouns);
         const color = getRandomElement(genericLists.colors || ["black"]);
-        return `${intro} ${desc} ${noun} of ${color} colored liquid.`;
+        template = `${intro} ${desc} ${noun} of ${color} colored liquid.`;
+        break;
       }
       
       case 'statue': {
@@ -90,20 +106,25 @@ export function generateVisualDetailSentence() {
         ];
         const material = getRandomElement(allMaterials.length ? allMaterials : ["stone"]);
         
-        return `${intro} ${desc} ${subject} of ${getArticle(animal)} ${animal}, made from ${material}.`;
+        template = `${intro} ${desc} ${subject} of ${getArticle(animal)} ${animal}, made from ${material}.`;
+        break;
       }
 
       case 'ambientClutter': {
         const intro = getRandomElement(shopFragments.visualDetail_clutter_Intros);
         const detail = getRandomElement(shopFragments.visualDetail_clutter_Details);
-        return `${intro} ${detail}.`;
+        template = `${intro} ${detail}.`;
+        break;
       }
       
       default:
-        return "Looking around, shelves overflow with curious objects.";
+        template = "Looking around, shelves overflow with curious objects.";
     }
   } catch (e) {
       console.error("Error in generateVisualDetailSentence:", e);
-      return "Looking around, the shelves are packed with oddities.";
+      template = "Looking around, the shelves are packed with oddities.";
   }
+  
+
+  return resolveTemplateString(template, context);
 }

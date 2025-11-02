@@ -9,11 +9,31 @@
       ],
       "effect_detail": [
         "as if guarded from {threats.minor}.",
-        "granting a sliver of luck against {threats.minor}."
+        "granting some resistance against {threats.minor}."
       ],
       "name_tags": ["warding", "guarding", "defense", "shell"],
       "price_tag": "common",
-      "appearance_tags": ["protection", "holy", "simple"]
+      "appearance_tags": ["protection", "holy", "simple"],
+      "flavor_templates": [
+        {
+          "tags": ["protection", "holy", "simple"],
+          "template": "The item gives off a faint feeling of {curse.emotions}."
+        },
+        {
+          "tags": ["protection", "holy", "simple"],
+          "template": "It was created to protect a {itemHistory.adjectives} {itemHistory.owners}."
+        }
+      ],
+      "drawback_templates": [
+        {
+          "tags": ["protection", "holy", "simple"],
+          "template": "The protection feels more like a heavy, {curse.sensations} blanket."
+        },
+        {
+          "tags": ["protection", "holy", "simple"],
+          "template": "The item makes the wearer overly cautious, instilling a deep {curse.emotions} of {curse.subjects}."
+        }
+      ]
     }
   ],
   "elemental_fire": [
@@ -30,7 +50,23 @@
       ],
       "name_tags": ["ember", "flame", "pyro", "searing"],
       "price_tag": "uncommon",
-      "appearance_tags": ["fire", "elemental", "ornate"]
+      "appearance_tags": ["fire", "elemental", "ornate"],
+      "flavor_templates": [
+        {
+          "tags": ["fire", "elemental", "ornate"],
+          "template": "The item is constantly {curse.heat}, but never hot enough to burn."
+        }
+      ],
+      "drawback_templates": [
+        {
+          "tags": ["fire", "elemental", "ornate"],
+          "template": "The item lets off an odor that smells faintly of {smellNouns}."
+        },
+        {
+          "tags": ["fire", "elemental", "ornate"],
+          "template": "It has a 1-in-20 chance of igniting small, flammable objects nearby when used."
+        }
+      ]
     }
   ],
   "divination": [
@@ -47,7 +83,27 @@
       ],
       "name_tags": ["seeing", "vision", "farsight", "oracle"],
       "price_tag": "rare",
-      "appearance_tags": ["divination", "moon", "stars", "eye"]
+      "appearance_tags": ["divination", "moon", "stars", "eye"],
+      "flavor_templates": [
+        {
+          "tags": ["divination", "moon", "stars", "eye"],
+          "template": "This item was once used by {itemHistory.creators} to predict {itemHistory.events}."
+        }
+      ],
+      "drawback_templates": [
+        {
+          "tags": ["divination", "moon", "stars", "eye"],
+          "template": "Visions are always accompanied by {curse.sounds} and a feeling of {curse.emotions}."
+        },
+        {
+          "tags": ["divination", "moon", "stars", "eye"],
+          "template": "The user sometimes sees false, cryptic portents in mundane things (like {curse.subjects})."
+        },
+        {
+          "tags": ["divination", "moon", "stars", "eye"],
+          "template": "After using it, the user is temporarily blinded by a flash of white light."
+        }
+      ]
     }
   ],
   "creation_liquid": [
@@ -61,7 +117,105 @@
       "effect_detail": [""],
       "name_tags": ["endless", "everflowing", "spring", "plentiful"],
       "price_tag": "uncommon",
-      "appearance_tags": ["utility", "water", "simple"]
+      "appearance_tags": ["water", "simple", "ornate"],
+      "flavor_templates": [
+        {
+          "tags": ["utility", "water", "simple"],
+          "template": "The liquid it creates is always {curse.sensations} and tastes of {smellNouns}."
+        }
+      ],
+      "drawback_templates": [
+        {
+          "tags": ["utility", "water", "simple"],
+          "template": "The water it produces is clean, but it tastes faintly of {smellNouns}."
+        },
+        {
+          "tags": ["utility", "water", "simple"],
+          "template": "It has a small, constant leak, leaving a trail of liquid everywhere it goes."
+        }
+      ]
+    }
+  ],
+  "light": [
+    {
+      "power": "minor",
+      "usage": ["Constantly", "When ignited"],
+      "effect_core": [
+        "the item emits bright light in a 20-foot radius and dim light for an additional 20 feet.",
+        "the item emits a warm glow, shedding bright light in a 20-foot radius and dim light for an additional 20 feet.",
+        "the item emits a faint {colors} glow, shedding dim light in a 10-foot radius."
+      ],
+      "effect_detail": [""],
+      "name_tags": ["light"],
+      "price_tag": "common",
+      "appearance_tags": ["fire", "elemental", "simple"],
+      "flavor_templates": [
+        {
+          "tags": ["fire", "elemental", "simple"],
+          "template": "The item always feels warm to the touch."
+        }
+      ],
+      "drawback_templates": [
+        {
+          "tags": ["fire", "elemental", "simple"],
+          "template": "The item occasionally flickers, casting eerie shadows."
+        },
+        {
+          "tags": ["fire", "elemental", "simple"],
+          "template": "Insects and small creatures are constantly drawn to the light."
+        },
+        {
+          "tags": ["fire", "elemental", "simple"],
+          "template": "Anyone within the light feels {curse.emotions}."
+        }
+      ]
+    }
+  ],
+  "container_liquid": [
+    {
+        "power": "minor",
+        "usage": ["While held"],
+        "effect_core": [
+            "the {base_item_name} can carry up to 3x it's usual volume of common liquids.",
+            "the {base_item_name}m holds double it's visual capacity of any common liquid put inside",
+            "any common liquid put inside the {base_item_name} will not spill unless the user wants it to."
+        ],
+        "effect_detail": [""],
+        "name_tags": ["liquid_container", "plentiful"],
+        "price_tag": "common",
+        "appearance_tags": ["simple", "ornate", "water"],
+        "flavor_templates": [
+            "This {base_item_name} is adorned with symbols of {magicSymbols.water}.",
+            "This {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during {itemHistory.events}."
+        ],
+        "drawback_templates": [
+            "Any liquids put into this {base_item_name} feel twice as heavy.",
+            "Liquids poured into this {base_item_name} come out smelling of {smellNouns}.",
+            "Any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom.",
+            "Liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+        ]
+    },
+    {
+    "power": "moderate",
+        "usage": ["While held"],
+        "effect_core": [
+            "the {base_item_name} can carry any liquid, even those that would usually burn or melt it.",
+            "the {base_item_name} is capable of holding any liquid even those of a magical variety"
+        ],
+        "effect_detail": [""],
+        "name_tags": ["liquid_container"],
+        "price_tag": "common",
+        "appearance_tags": ["simple", "ornate", "water"],
+        "flavor_templates": [
+            "This {base_item_name} is adorned with symbols of {magicSymbols.water}.",
+            "This {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during {itemHistory.events}."
+        ],
+        "drawback_templates": [
+            "Any liquids put into this {base_item_name} feel twice as heavy.",
+            "Liquids poured into this {base_item_name} come out smelling of {smellNouns}.",
+            "Any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom.",
+            "Liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+        ]
     }
   ]
 }

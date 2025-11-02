@@ -1,6 +1,5 @@
 
  //Generates a pronoun and verb object based on gender.
-
 export function getPronouns(gender) {
   let pronouns = {
     subject: 'they',
@@ -35,49 +34,29 @@ export function getPronouns(gender) {
   return pronouns;
 }
 
+
 /**
- * Replaces all placeholders in a string with data from an NPC object.
- * @param {string} templateString - "{subject} waves {possessive} hand.")
- * @param {object} npc - NPC object.
- * @param {string} [shopName] - (Optional) name of the shop.
- * @returns {string} formatted string.
+ * Creates a context object from an NPC for use with resolveTemplateString.
+ * @param {object} npc - The generated NPC object.
+ * @returns {object} A flat object of template keys and values.
  */
-export function formatNPCTemplate(templateString, npc, shopName = "") {
-  if (!templateString) return "";
+export function createNpcContext(npc) {
+  if (!npc) return {};
   
   const p = getPronouns(npc.gender);
 
-
-  const data = {
+  return {
     // Pronouns
-    subject: p.subject,
-    capSubject: p.capSubject,
-    possessive: p.possessive,
-    contraction: p.contraction,
-    isAre: p.isAre,
-    hasHave: p.hasHave,
-    wasWere: p.wasWere,
+    ...p, // Adds subject, possessive, contraction, isAre, hasHave, wasWere, capSubject
     
     // NPC Details
     firstName: npc.name.firstName,
     lastName: npc.name.lastName,
+    nickname: npc.name.nickname,
     race: npc.race,
+    gender: npc.gender.toLowerCase(),
     ageDescriptor: npc.age.descriptor,
-    
-    // Shop Details
-    shopName: shopName
+    ageNumber: npc.age.number,
+    occupation: npc.social.occupation,
   };
-
-  // Use a RegExp to find all placeholders like {key}
-  const regex = /{(\w+)}/g;
-
-
-  return templateString.replace(regex, (match, key) => {
-
-    if (data.hasOwnProperty(key)) {
-      return data[key];
-    }
-    
-    return match; 
-  });
 }

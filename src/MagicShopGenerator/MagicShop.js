@@ -78,7 +78,7 @@ const [displayedItem, setDisplayedItem] = useState(() => {
           {' ' + shop.keeperGreeting}
         </p>
 
-        {/* --- 5. ADDED MAGIC ITEM SECTION --- */}
+        {/* --- MAGIC ITEM SECTION --- */}
         <section style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid #eee' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: '0' }}>Featured Item</h3>
@@ -93,9 +93,19 @@ const [displayedItem, setDisplayedItem] = useState(() => {
               <p style={{ margin: '5px 0 0 0' }}>
                 <strong>Appearance:</strong> {displayedItem.appearance}
               </p>
+              {displayedItem.flavor && (
+                <p style={{ margin: '5px 0 0 0', fontStyle: 'italic', color: '#555' }}>
+                  {displayedItem.flavor}
+                </p>
+              )}
               <p style={{ margin: '5px 0 0 0' }}>
                 <strong>Effect:</strong> {displayedItem.effect}
               </p>
+              {displayedItem.drawback && (
+                <p style={{ margin: '5px 0 0 0' }}>
+                  <strong>Drawback:</strong> {displayedItem.drawback}
+                </p>
+              )}
               <p style={{ margin: '5px 0 0 0' }}>
                 <strong>Price:</strong> {displayedItem.price}
               </p>

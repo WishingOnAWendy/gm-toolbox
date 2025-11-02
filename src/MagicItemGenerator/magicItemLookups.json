@@ -13,7 +13,10 @@
       "farsight": ["Farsight", "Distant-Eye"],
       "endless": ["Endless", "Everflowing", "Plentiful"],
       "everflowing": ["Everflowing", "Never-Ending"],
-      "spring": ["Spring", "Fountain's"]
+      "spring": ["Spring", "Fountain's"],
+      "plentiful": ["Plentiful", "Ever Abundant", "Bountiful"],
+      "light": ["Ever-Glowing", "True-Light", "Endless", "Explorer's", "Luminous", "Radiant"],
+      "liquid_container": ["Spacious", "Deep-Bottom", "Lesser Storing", "Sloshing"]
     },
     "suffix": {
       "default": ["of Magic", "of the Arcane", "of Power"],
@@ -28,7 +31,10 @@
       "farsight": ["of Farsight", "of the Oracle"],
       "endless": ["of the Endless Spring", "of Plenty"],
       "everflowing": ["of the Everflowing Fount"],
-      "spring": ["of the Spring"]
+      "spring": ["of the Spring"],
+      "plentiful": ["of Great Bounty", "of Abundance"],
+      "light": ["of Boundless Light", "of True-Light", "of Endless Glow", "of Luminosity", "of Brilliant Light", "of Radiance"],
+      "liquid_container": ["of Lesser Storing"]
     }
   },
   
