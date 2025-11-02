@@ -20,34 +20,31 @@ const priceData = lookups.prices;
 function filterTemplatesByTags(templateList, tags) {
   if (!templateList || !tags) return [];
 
-  // --- (NEW LOGIC) ---
-  
-  // 1. Get primary tags (everything EXCEPT "default")
+
+  // Get primary tags
   const primaryTags = tags.filter(t => t !== "default");
 
-  // 2. Try to find a specific, non-default match first
+  //  Try to find a specific, non-default match f
   let matching = [];
   if (primaryTags.length > 0) {
     matching = templateList.filter(template => 
-      // Does this template have at least one of our primary tags?
+
       template.tags.some(tag => primaryTags.includes(tag))
     );
   }
   
-  // 3. If we found specific matches, return ONLY them.
+  // return matches
   if (matching.length > 0) {
     return matching;
   }
 
-  // 4. If not, FALLBACK to "default".
-  // (We only run this if no specific matches were found)
+  // default fallback
   const defaults = templateList.filter(t => t.tags.includes("default"));
   if (defaults.length > 0) {
     return defaults;
   }
   
-  // 5. Final fallback: if no specific OR default, just return any template
-  // This prevents crashes, but should be rare if "default" tags are used well.
+  // emergency fallback
   return templateList;
 }
 
@@ -62,14 +59,14 @@ export function generateMagicItem() {
   const effectPool = effectData[magicTag] || [effectData.protection[0]];
   const magicEffect = getRandomElement(effectPool);
 
-  // --- Find Matching Appearance (THE SOURCE OF TRUTH) ---
+  // --- Find Matching Appearance ---
   const effectAppearanceTags = magicEffect.appearance_tags; // e.g., ["fire", "elemental", "ornate"]
   const matchingAppearanceTemplates = filterTemplatesByTags(baseItem.appearance_templates, effectAppearanceTags);
   const chosenAppearance = getRandomElement(matchingAppearanceTemplates); // e.g., { tags: ["fire", "ornate", "gem"], template: "..." }
 
   // ---  Assemble & Resolve ---
 
-  // --- (Naming Logic) ---
+  // --- Naming ---
   const itemTags = baseItem.magic_tags; 
   const effectTags = magicEffect.appearance_tags; 
   
@@ -135,7 +132,7 @@ export function generateMagicItem() {
 
   // 50% chance to add flavor
   if (Math.random() < 0.5) {
-    // This call now uses the NEW filter logic
+
     const itemFlavorTemplates = filterTemplatesByTags(baseItem.flavor_templates, appearanceAndEffectTags);
     const effectFlavorTemplates = filterTemplatesByTags(magicEffect.flavor_templates, appearanceAndEffectTags);
     const allFlavorTemplates = [...itemFlavorTemplates, ...effectFlavorTemplates];
@@ -148,7 +145,7 @@ export function generateMagicItem() {
 
   // 30% chance to add a drawback
   if (Math.random() < 0.30) {
-    // This call also uses the NEW filter logic
+
     const itemDrawbackTemplates = filterTemplatesByTags(baseItem.drawback_templates, appearanceAndEffectTags);
     const effectDrawbackTemplates = filterTemplatesByTags(magicEffect.drawback_templates, appearanceAndEffectTags);
     const allDrawbackTemplates = [...itemDrawbackTemplates, ...effectDrawbackTemplates];
