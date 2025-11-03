@@ -6,47 +6,47 @@
       "appearance_templates": [
         {
           "tags": ["default", "simple"],
-          "template": "A simple {materials.metal_common} band, warm to the touch."
+          "template": "a simple {materials.metal_common} band, warm to the touch."
         },
         {
           "tags": ["default", "gem"],
-          "template": "An old {materials.metal_precious} ring, set with a {materials.gem_common}."
+          "template": "an old {materials.metal_precious} ring, set with a {materials.gem_common}."
         },
         {
           "tags": ["fire", "ornate", "gem"],
-          "template": "An ornate {materials.metal_precious} ring, set with a {materials.gem_elemental} that seems to glow from within."
+          "template": "an ornate {materials.metal_precious} ring, set with a {materials.gem_elemental} that seems to glow from within."
         },
         {
           "tags": ["divination", "ornate", "symbol"],
-          "template": "A {materials.metal_precious} ring etched with {magicSymbols.divination}."
+          "template": "a {materials.metal_precious} ring etched with {magicSymbols.divination}."
         }
       ],
       "flavor_templates": [
         {
           "tags": ["default", "simple", "gem"],
-          "template": "The inside of the band is worn smooth by a {itemHistory.adjectives} {itemHistory.owners}."
+          "template": "the inside of the band is worn smooth by a {itemHistory.adjectives} {itemHistory.owners}."
         },
         {
           "tags": ["default", "simple"],
-          "template": "It was crafted by {itemHistory.creators} to be worn during {itemHistory.events}."
+          "template": "it was crafted by a {itemHistory.creators} to be worn during a {itemHistory.events}."
         },
         {
           "tags": ["gem", "ornate", "divination"],
-          "template": "The gem set in this ring is rumored to be from {itemHistory.locations}."
+          "template": "the gem set in this ring is rumored to be from a {itemHistory.locations}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["default", "simple", "gem", "ornate", "fire", "divination"],
-          "template": "The ring feels {curse.sensations} to the touch."
+          "template": "the ring feels {curse.sensations} to the touch."
         },
         {
           "tags": ["default", "simple", "gem", "ornate", "fire", "divination"],
-          "template": "While wearing it, the user feels a constant, irrational {curse.emotions}."
+          "template": "while wearing it, the user feels a constant, irrational {curse.emotions}."
         },
         {
           "tags": ["ornate", "divination"],
-          "template": "The ring refuses to come off once put on, and resizing it seems impossible."
+          "template": "the ring refuses to come off once put on, and resizing it seems impossible."
         }
       ]
     },
@@ -56,35 +56,35 @@
       "appearance_templates": [
         {
           "tags": ["default", "simple"],
-          "template": "A {materials.wood_common} pendant on a leather cord."
+          "template": "a {materials.wood_common} pendant on a leather cord."
         },
         {
           "tags": ["default", "gem", "ornate"],
-          "template": "A {materials.metal_common} locket hanging from a fine chain, set with a {materials.gem_common}."
+          "template": "a {materials.metal_common} locket hanging from a fine chain, set with a {materials.gem_common}."
         }
       ],
       "flavor_templates": [
         {
           "tags": ["default", "gem", "ornate"],
-          "template": "The amulet's chain is made of intricately linked, {materials.metal_rare} wire."
+          "template": "the amulet's chain is made of intricately linked, {materials.metal_rare} wire."
         },
         {
           "tags": ["default", "simple"],
-          "template": "It rests heavily on the chest, as if weighted by secrets from {itemHistory.events}."
+          "template": "it rests heavily on the chest, as if weighted by secrets from a {itemHistory.events}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["default", "simple", "gem", "ornate"],
-          "template": "The amulet occasionally tugs the wearer towards the nearest source of {curse.subjects}."
+          "template": "the amulet occasionally tugs the wearer towards the nearest source of {curse.subjects}."
         },
         {
           "tags": ["default", "simple", "gem", "ornate"],
-          "template": "It clinks loudly at the most inconvenient times."
+          "template": "it clinks loudly at the most inconvenient times."
         },
         {
           "tags": ["default", "simple", "gem", "ornate"],
-          "template": "When worn, the user sometimes hears {curse.sounds}."
+          "template": "when worn, the user sometimes hears {curse.sounds}."
         }
       ]
     }
@@ -96,31 +96,31 @@
       "appearance_templates": [
         {
           "tags": ["default", "simple"],
-          "template": "A simple {materials.wood_common} bucket with {materials.metal_common} bands."
+          "template": "a simple {materials.wood_common} bucket with {materials.metal_common} bands."
         },
         {
           "tags": ["default", "ornate", "water"],
-          "template": "A sturdy {materials.metal_common} pail, surprisingly light and etched with wavy lines."
+          "template": "a sturdy {materials.metal_common} pail, surprisingly light and etched with wavy lines."
         }
       ],
       "flavor_templates": [
         {
           "tags": ["default", "simple", "ornate"],
-          "template": "This {base_item_name} was once owned by a {itemHistory.adjectives} {itemHistory.creators}."
+          "template": "this {base_item_name} was once owned by a {itemHistory.adjectives} {itemHistory.creators}."
         },
         {
           "tags": ["ornate", "water"],
-          "template": "The metal bands of the bucket are inscribed with images of {magicSymbols.water}."
+          "template": "the metal bands of the bucket are inscribed with images of {magicSymbols.water}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["default", "simple", "ornate"],
-          "template": "The {base_item_name} sloshes loudly, even when empty."
+          "template": "the {base_item_name} sloshes loudly, even when empty."
         },
         {
           "tags": ["default", "simple", "ornate"],
-          "template": "It's three times heavier than a normal {base_item_name}."
+          "template": "it's three times heavier than a normal {base_item_name}."
         }
       ]
     },
@@ -130,35 +130,35 @@
       "appearance_templates": [
         {
           "tags": ["default", "simple"],
-          "template": "A rod of {materials.wood_common} topped with magically-treated cloth."
+          "template": "a rod of {materials.wood_common} topped with magically-treated cloth."
         },
           {
             "tags": ["simple"],
-            "template": "A gnarled {materials.wood_common} rod with a bundle of oily {materials.cloth_common} on top."
+            "template": "a gnarled {materials.wood_common} rod with a bundle of oily {materials.cloth_common} on top."
           },
         {
           "tags": ["ornate"],
-          "template": "A {materials.metal_precious} sconce holding an ever-burning {materials.gem_elemental}."
+          "template": "a {materials.metal_precious} sconce holding an ever-burning {materials.gem_elemental}."
         }
       ],
       "flavor_templates": [
         {
           "tags": ["default", "simple", "ornate", "fire"],
-          "template": "This {base_item_name} was famously used by a {itemHistory.adjectives} {itemHistory.owners} to explore {itemHistory.locations}."
+          "template": "this {base_item_name} was famously used by a {itemHistory.adjectives} {itemHistory.owners} to explore a {itemHistory.locations}."
         },
         {
           "tags": ["default", "simple"],
-          "template": "The handle is wrapped in {materials.metal_common} wire."
+          "template": "the handle is wrapped in {materials.metal_common} wire."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["default","simple"],
-          "template": "The {base_item_name} sputters in the presence of {curse.subjects}."
+          "template": "the {base_item_name} sputters in the presence of {curse.subjects}."
         },
         {
           "tags": ["ornate", "fire"],
-          "template": "The light it casts makes shadows seem warped and twisted."
+          "template": "the light it casts makes shadows seem warped and twisted."
         }
       ]
     }

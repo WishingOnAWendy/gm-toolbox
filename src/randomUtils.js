@@ -68,7 +68,7 @@ export function getWeightedElement(arr, weightMapOrArray) {
 }
 
 export function shuffleArray(arr) {
-  let array = [...arr]; // Create a copy
+  let array = [...arr];
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [array[i], array[j]] = [array[j], array[i]];
@@ -80,4 +80,29 @@ export function getRandomIntInRange(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+export function fixGrammar(sentence) {
+  if (typeof sentence !== 'string' || !sentence) return "";
+  
+  
+  //resolve a/an articles
+  let fixedSentence = sentence.replace(/\b(a|A)\s+([aeiouAEIOU]\w*)/g, (match, article, word) => {
+    
+    if (word.startsWith('one') || word.startsWith('uni') || word.startsWith('use')) {
+      return `${article} ${word}`;
+    }
+    const newArticle = (article === 'a') ? 'an' : 'An';
+    return `${newArticle} ${word}`;
+  });
+
+  
+  fixedSentence = fixedSentence.replace(/\b(an|An)\s+([bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTUVWXYZ]\w*)/g, (match, article, word) => {
+    const newArticle = (article === 'an') ? 'a' : 'A';
+    return `${newArticle} ${word}`;
+  });
+  
+  // Ensure the first letter is uppercase
+
+  return ensureUppercase(fixedSentence);
 }

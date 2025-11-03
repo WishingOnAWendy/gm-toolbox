@@ -17,21 +17,21 @@
       "flavor_templates": [
         {
           "tags": ["protection", "holy", "simple"],
-          "template": "The item gives off a faint feeling of {curse.emotions}."
+          "template": "the item gives off a faint feeling of {curse.emotions}."
         },
         {
           "tags": ["protection", "holy", "simple"],
-          "template": "It was created to protect a {itemHistory.adjectives} {itemHistory.owners}."
+          "template": "it was created to protect a {itemHistory.adjectives} {itemHistory.owners}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["protection", "holy", "simple"],
-          "template": "The protection feels more like a heavy, {curse.sensations} blanket."
+          "template": "the protection feels more like a heavy, {curse.sensations} blanket."
         },
         {
           "tags": ["protection", "holy", "simple"],
-          "template": "The item makes the wearer overly cautious, instilling a deep {curse.emotions} of {curse.subjects}."
+          "template": "the {base_item_name} makes the wearer overly cautious, instilling a deep {curse.emotions} of {curse.subjects}."
         }
       ]
     }
@@ -54,17 +54,17 @@
       "flavor_templates": [
         {
           "tags": ["fire", "elemental", "ornate"],
-          "template": "The item is constantly {curse.heat}, but never hot enough to burn."
+          "template": "the {base_item_name} is constantly {curse.heat}, but never hot enough to burn."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["fire", "elemental", "ornate"],
-          "template": "The item lets off an odor that smells faintly of {smellNouns}."
+          "template": "the {base_item_name} lets off an odor that smells faintly of {smellNouns}."
         },
         {
           "tags": ["fire", "elemental", "ornate"],
-          "template": "It has a 1-in-20 chance of igniting small, flammable objects nearby when used."
+          "template": "it has a 1-in-20 chance of igniting small, flammable objects nearby when used."
         }
       ]
     }
@@ -87,21 +87,21 @@
       "flavor_templates": [
         {
           "tags": ["divination", "moon", "stars", "eye"],
-          "template": "This item was once used by {itemHistory.creators} to predict {itemHistory.events}."
+          "template": "this {base_item_name} was once used by a {itemHistory.creators} to predict a {itemHistory.events}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["divination", "moon", "stars", "eye"],
-          "template": "Visions are always accompanied by {curse.sounds} and a feeling of {curse.emotions}."
+          "template": "visions are always accompanied by {curse.sounds} and a feeling of {curse.emotions}."
         },
         {
           "tags": ["divination", "moon", "stars", "eye"],
-          "template": "The user sometimes sees false, cryptic portents in mundane things (like {curse.subjects})."
+          "template": "the user sometimes sees false, cryptic portents in mundane things (like {curse.subjects})."
         },
         {
           "tags": ["divination", "moon", "stars", "eye"],
-          "template": "After using it, the user is temporarily blinded by a flash of white light."
+          "template": "after using it, the user is temporarily blinded by a flash of white light."
         }
       ]
     }
@@ -121,17 +121,17 @@
       "flavor_templates": [
         {
           "tags": ["utility", "water", "simple"],
-          "template": "The liquid it creates is always {curse.sensations} and tastes of {smellNouns}."
+          "template": "the liquid it creates is always {curse.sensations} and tastes of {smellNouns}."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["utility", "water", "simple"],
-          "template": "The water it produces is clean, but it tastes faintly of {smellNouns}."
+          "template": "the liquid it produces is clean, but it tastes faintly of {smellNouns}."
         },
         {
           "tags": ["utility", "water", "simple"],
-          "template": "It has a small, constant leak, leaving a trail of liquid everywhere it goes."
+          "template": "it has a small, constant leak, leaving a trail of liquid everywhere it goes."
         }
       ]
     }
@@ -141,9 +141,9 @@
       "power": "minor",
       "usage": ["Constantly", "When ignited"],
       "effect_core": [
-        "the item emits bright light in a 20-foot radius and dim light for an additional 20 feet.",
-        "the item emits a warm glow, shedding bright light in a 20-foot radius and dim light for an additional 20 feet.",
-        "the item emits a faint {colors} glow, shedding dim light in a 10-foot radius."
+        "the {base_item_name} emits bright light in a 20-foot radius and dim light for an additional 20 feet.",
+        "the {base_item_name} emits a warm glow, shedding bright light in a 20-foot radius and dim light for an additional 20 feet.",
+        "the {base_item_name} emits a faint {colors} glow, shedding dim light in a 10-foot radius."
       ],
       "effect_detail": [""],
       "name_tags": ["light"],
@@ -152,21 +152,21 @@
       "flavor_templates": [
         {
           "tags": ["fire", "elemental", "simple"],
-          "template": "The item always feels warm to the touch."
+          "template": "the {base_item_name} always feels warm to the touch."
         }
       ],
       "drawback_templates": [
         {
           "tags": ["fire", "elemental", "simple"],
-          "template": "The item occasionally flickers, casting eerie shadows."
+          "template": "the {base_item_name} occasionally flickers, casting eerie shadows."
         },
         {
           "tags": ["fire", "elemental", "simple"],
-          "template": "Insects and small creatures are constantly drawn to the light."
+          "template": "insects and small creatures are constantly drawn to the light."
         },
         {
           "tags": ["fire", "elemental", "simple"],
-          "template": "Anyone within the light feels {curse.emotions}."
+          "template": "anyone within the light feels {curse.emotions}."
         }
       ]
     }
@@ -185,14 +185,32 @@
         "price_tag": "common",
         "appearance_tags": ["simple", "ornate", "water"],
         "flavor_templates": [
-            "This {base_item_name} is adorned with symbols of {magicSymbols.water}.",
-            "This {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during {itemHistory.events}."
+             {
+            "tags": ["ornate", "water"],
+            "template": "this {base_item_name} is adorned with symbols of {magicSymbols.water}."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "this {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during a {itemHistory.events}."
+            }
         ],
         "drawback_templates": [
-            "Any liquids put into this {base_item_name} feel twice as heavy.",
-            "Liquids poured into this {base_item_name} come out smelling of {smellNouns}.",
-            "Any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom.",
-            "Liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+             {
+            "tags": ["simple", "water", "ornate"],
+            "template": "any liquids put into this {base_item_name} feel twice as heavy."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "liquids poured into this {base_item_name} come out smelling of {smellNouns}."
+            },
+            {
+            "tags": ["simple", "water"],
+            "template": "any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+            }
         ]
     },
     {
@@ -207,14 +225,32 @@
         "price_tag": "common",
         "appearance_tags": ["simple", "ornate", "water"],
         "flavor_templates": [
-            "This {base_item_name} is adorned with symbols of {magicSymbols.water}.",
-            "This {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during {itemHistory.events}."
+             {
+            "tags": ["ornate", "water"],
+            "template": "this {base_item_name} is adorned with symbols of {magicSymbols.water}."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "this {base_item_name} once belonged to a forgotten {itemHistory.owners} who used it during a {itemHistory.events}."
+            }
         ],
         "drawback_templates": [
-            "Any liquids put into this {base_item_name} feel twice as heavy.",
-            "Liquids poured into this {base_item_name} come out smelling of {smellNouns}.",
-            "Any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom.",
-            "Liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+             {
+            "tags": ["simple", "water", "ornate"],
+            "template": "any liquids put into this {base_item_name} feel twice as heavy."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "liquids poured into this {base_item_name} come out smelling of {smellNouns}."
+            },
+            {
+            "tags": ["simple", "water"],
+            "template": "any liquid poured into this {base_item_name} have a 1-in-20 chance of simply pouring out the bottom."
+            },
+            {
+            "tags": ["simple", "water", "ornate"],
+            "template": "liquids placed in this {base_item_name} become tinted with a {colors} coloring."
+            }
         ]
     }
   ]

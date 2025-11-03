@@ -354,16 +354,16 @@
     "wind_mid": ["a powerful gust of wind", "a swirling vortex", "a blast of air"]
   },
   "itemHistory": {
-    "creators": ["an ancient elven artificer", "a reclusive wizard", "a mad gnome tinkerer", "a blind oracle", "a disgraced royal enchanter", "a cabal of shadow mages", "a legendary enchanter"],
+    "creators": ["ancient elven artificer", "reclusive wizard", "mad gnome tinkerer", "blind oracle", "disgraced royal enchanter", "cabal of shadow mages", "legendary enchanter"],
     "adjectives": ["forgotten", "cursed", "legendary", "notorious", "humble", "failed", "disgraced", "renowned"],
     "owners": ["hero", "villain", "apprentice", "king", "queen", "soldier", "adventurer", "hermit", "scholar", "thief", "noble", "merchant", "pirate", "explorer", "alchemist", "ranger", "druid", "cleric", "paladin", "sorcerer", "warlock", "bard", "monk", "assassin"],
-    "locations": ["a lost city", "an ancient tomb", "a high tower", "a deep forge", "a noble's collection", "a dragon's hoard", "a king's vault", " a druidic grove", "a sunken temple"],
-    "events": ["a great battle", "a failed ritual", "a royal coronation", "a desperate last stand", "a magical pact"]
+    "locations": ["lost city", "ancient tomb", "high tower", "deep forge", "noble's collection", "dragon's hoard", "king's vault", "druidic grove", "sunken temple"],
+    "events": ["great battle", "failed ritual", "royal coronation", "desperate last stand", "magical pact"]
   },
   "curse": {
     "sensations": ["ice-cold", "prickly", "strangely heavy", "unsettlingly light", "vibrating faintly"],
     "emotions": ["paranoia", "dread", "irrational anger", "overwhelming sadness", "unshakeable fear", "a false sense of confidence"],
-    "sounds": ["faint whispers", "a low thrum", "a soft scratching sound", "a distant, crying child", "a quiet, discordant tune"],
+    "sounds": ["faint whisper", "low thrum", "soft scratching sound", "distant, crying child", "quiet, discordant tune", "animalistic howling"],
     "sights": ["brief flickers of movement", "shadows that seem too long", "faces in reflections", "glowing sigils that fade", "a momentary glimpse of a terrible beast"],
     "subjects": ["beasts", "the undead", "shadows", "spiders", "rats", "crows", "nobility", "magic-users"],
     "heat": ["unsettlingly warm", "letting off waves of heat", "painfully warm"]

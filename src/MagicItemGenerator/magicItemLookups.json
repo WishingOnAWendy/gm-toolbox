@@ -37,6 +37,12 @@
       "liquid_container": ["of Lesser Storing"]
     }
   },
+  "epithet": {
+      "default": ["The Lost Relic", "Ancient Find", "Curiosity"],
+      "fire": ["Sun's-Wrath", "Cinderheart", "Phoenix's Tear", "The Inferno"],
+      "protection": ["Aegis", "The Bulwark", "Sentinel's Vow", "Unbreakable"],
+      "divination": ["Oracle's Eye", "Whispering Truth", "Fate's Glimpse", "The All-Seeing"]
+    },
   
   "prices": {
     "common": "a handful of silver coins",

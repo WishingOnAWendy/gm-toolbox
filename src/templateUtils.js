@@ -1,56 +1,67 @@
 import { getRandomElement } from './randomUtils.js';
-import genericLists from './genericLists.json'; 
+import genericLists from './genericLists.json';
+import magicItemLookups from './MagicItemGenerator/magicItemLookups.json'; 
 
-/**
- * Resolves a template key (e.g., "materials.metal_common") by traversing the genericLists object.
- * @param {string} key - key path
- * @returns {string} A random element from the found array, or the key itself if not found.
- */
+// Combine all our list data
+const allLists = { ...genericLists, ...magicItemLookups };
+
+
+ //Resolves a JSON key (e.g., "materials.metal_common")
+
 function resolveKey(key) {
   try {
-    const keys = key.split('.'); // e.g., "materials.metal_common" -> ["materials", "metal_common"]
-    let currentLevel = genericLists;
+    const keys = key.split('.');
+    let currentLevel = allLists;
 
-    // Loop through the keys
     for (const k of keys) {
       if (currentLevel && typeof currentLevel === 'object' && k in currentLevel) {
         currentLevel = currentLevel[k];
       } else {
-        return `{${key}}`;
+        return `{${key}}`; // Key not found
       }
     }
-
-    // currentLevel should be final array
+    
     if (Array.isArray(currentLevel)) {
       return getRandomElement(currentLevel);
-    } else {
-      return currentLevel.toString();
     }
+    return currentLevel.toString();
   } catch (e) {
-    console.error(`Error resolving template key: ${key}`, e);
     return `{${key}}`; 
   }
 }
 
 /**
- * Finds and replaces all {key.subkey} placeholders in a string.
- * @param {string} templateString - The string with placeholders (e.g., "{materials.metal_common}" or "{firstName}").
- * @param {object} [context={}] - An object of specific, local keys to replace first.
+ * Finds and replaces all {key} placeholders with their resolved values.
+ * @param {string} templateString - The string with placeholders.
+ * @param {object} [context={}] - An object of specific, local keys.
  * @returns {string} The formatted string.
  */
 export function resolveTemplateString(templateString, context = {}) {
-  if (!templateString) return "";
+  if (typeof templateString !== 'string' || !templateString) return "";
+
+  // regex only finds {key}, {key.name}, or {!key.name}
+  const keyRegex = /\{(!?[a-zA-Z0-9_.]+?)\}/g;
   
-  // regex finds all instances of {key.subkey}, {key}, etc.
-  const regex = /{(\S+?)}/g;
-  return templateString.replace(regex, (match, key) => {
-    // Check if the key exists in the local context object
-    // use simple key (e.g., "firstName") not "{firstName}" in the context object
+  return templateString.replace(keyRegex, (match, key) => {
+    
+    //  Check local context; {base_item_name} or consistent key
     if (context.hasOwnProperty(key)) {
       return context[key];
     }
     
-    // try to resolve it from genericLists (e.g., "materials.metal_common")
+    // Check for "re-roll" request: {!key.name}
+    if (key.startsWith('!')) {
+        const reRollKey = key.substring(1); 
+        return resolveKey(reRollKey);
+    }
+    
+    // Check for "consistent" key (e.g., _key_materials.wood_common)
+
+    const contextKey = `_key_${key}`;
+    if (context.hasOwnProperty(contextKey)) {
+        return context[contextKey];
+    }
+
     return resolveKey(key);
   });
 }

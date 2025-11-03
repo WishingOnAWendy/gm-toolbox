@@ -1,174 +1,171 @@
-import { getRandomElement } from '../randomUtils.js';
+import { getRandomElement, fixGrammar } from '../randomUtils.js';
 import { resolveTemplateString } from '../templateUtils.js';
-
-
 import itemData from './magicItemData.json';
 import effectData from './magicEffectData.json';
 import lookups from './magicItemLookups.json';
+import genericLists from '../genericLists.json'; 
 
 
-const nameData = lookups.names;
-const priceData = lookups.prices;
+const nameData = (lookups && lookups.names) || { prefix: {}, suffix: {}, epithet: {} };
+nameData.prefix = nameData.prefix || {};
+nameData.suffix = nameData.suffix || {};
+nameData.epithet = nameData.epithet || {};
+const priceData = (lookups && lookups.prices) || {};
 
-/**
- * Helper function to filter templates (appearance, flavor, drawback)
- * based on a set of tags.
- * @param {Array} templateList - The list of template objects (e.g., baseItem.appearance_templates)
- * @param {Array} tags - The list of tags to match against (e.g., magicEffect.appearance_tags)
- * @returns {Array} A filtered list of matching templates.
- */
+// Combine all list data for resolving keys
+const allLists = { ...lookups, ...genericLists };
+
+
 function filterTemplatesByTags(templateList, tags) {
-  if (!templateList || !tags) return [];
-
-
-  // Get primary tags
+  if (!templateList || !tags || templateList.length === 0) return [];
   const primaryTags = tags.filter(t => t !== "default");
-
-  //  Try to find a specific, non-default match f
   let matching = [];
   if (primaryTags.length > 0) {
-    matching = templateList.filter(template => 
-
-      template.tags.some(tag => primaryTags.includes(tag))
-    );
+    matching = templateList.filter(template => {
+      return template && template.tags && template.tags.some(tag => primaryTags.includes(tag));
+    });
   }
-  
-  // return matches
-  if (matching.length > 0) {
-    return matching;
-  }
-
-  // default fallback
-  const defaults = templateList.filter(t => t.tags.includes("default"));
-  if (defaults.length > 0) {
-    return defaults;
-  }
-  
-  // emergency fallback
+  if (matching.length > 0) return matching;
+  const defaults = templateList.filter(template => {
+    return template && template.tags && template.tags.includes("default");
+  });
+  if (defaults.length > 0) return defaults;
   return templateList;
+}
+
+// --- find all keys in a template string ---
+const keyRegex = /\{([a-zA-Z0-9_.]+?)\}/g;
+function findKeys(str) {
+    if (!str) return [];
+
+    return [...str.matchAll(keyRegex)].map(match => match[1]).filter(key => !key.startsWith('!'));
+}
+
+// --- resolve a key from JSON data ---
+function resolveKeyFromAllLists(key) {
+  try {
+    const keys = key.split('.');
+    let currentLevel = allLists;
+    for (const k of keys) {
+      if (currentLevel && typeof currentLevel === 'object' && k in currentLevel) {
+        currentLevel = currentLevel[k];
+      } else {
+        return `{${key}}`;
+      }
+    }
+    if (Array.isArray(currentLevel)) return getRandomElement(currentLevel);
+    return currentLevel.toString();
+  } catch (e) {
+    return `{${key}}`; 
+  }
 }
 
 export function generateMagicItem() { 
   
-  // --- Pick Base Item ---
+  // --- Pick Item, Effect, and Appearance Template ---
   const itemCategory = getRandomElement(Object.keys(itemData));
   const baseItem = getRandomElement(itemData[itemCategory]);
-  
-  // --- Pick Magic Effect ---
   const magicTag = getRandomElement(baseItem.magic_tags);
   const effectPool = effectData[magicTag] || [effectData.protection[0]];
   const magicEffect = getRandomElement(effectPool);
 
-  // --- Find Matching Appearance ---
-  const effectAppearanceTags = magicEffect.appearance_tags; // e.g., ["fire", "elemental", "ornate"]
-  const matchingAppearanceTemplates = filterTemplatesByTags(baseItem.appearance_templates, effectAppearanceTags);
-  const chosenAppearance = getRandomElement(matchingAppearanceTemplates); // e.g., { tags: ["fire", "ornate", "gem"], template: "..." }
-
-  // ---  Assemble & Resolve ---
-
-  // --- Naming ---
-  const itemTags = baseItem.magic_tags; 
-  const effectTags = magicEffect.appearance_tags; 
-  
-  const sharedThemeTags = itemTags.filter(tag => effectTags.includes(tag));
-  
-  let nameTag = "default"; 
-  if (sharedThemeTags.length > 0) {
-    nameTag = getRandomElement(sharedThemeTags);
-  } else {
-    const genericNameTags = magicEffect.name_tags.filter(tag => 
-      tag === "warding" || tag === "guarding" || tag === "defense" || tag === "default"
-    );
-    if (genericNameTags.length > 0) {
-      nameTag = getRandomElement(genericNameTags);
-    } else {
-      nameTag = getRandomElement(magicEffect.name_tags);
-    }
+  const effectAppearanceTags = magicEffect.appearance_tags; 
+  let matchingAppearanceTemplates = filterTemplatesByTags(baseItem.appearance_templates, effectAppearanceTags);
+  if (!matchingAppearanceTemplates || matchingAppearanceTemplates.length === 0) {
+     let fallbackTemplates = baseItem.appearance_templates.filter(t => t && t.tags && t.tags.includes("default"));
+     if (fallbackTemplates.length === 0) fallbackTemplates = baseItem.appearance_templates;
+     matchingAppearanceTemplates = fallbackTemplates;
   }
+  const chosenAppearance = getRandomElement(matchingAppearanceTemplates || [baseItem.appearance_templates[0]]);
 
-  let name = baseItem.name;
-  const prefixList = nameData.prefix[nameTag] || nameData.prefix["default"];
-  const suffixList = nameData.suffix[nameTag] || nameData.suffix["default"];
+  // --- Pick Other Templates ---
+  const allTags = [...chosenAppearance.tags, ...magicEffect.appearance_tags];
+  const allFlavorTemplates = filterTemplatesByTags(baseItem.flavor_templates, allTags);
+  const allDrawbackTemplates = filterTemplatesByTags(baseItem.drawback_templates, allTags);
   
-  let chosenPattern = null;
-  if (prefixList && suffixList) {
-    chosenPattern = (Math.random() < 0.5) ? 'prefix' : 'suffix';
-  } else if (prefixList) {
-    chosenPattern = 'prefix';
-  } else if (suffixList) {
-    chosenPattern = 'suffix';
-  }
-
-  if (chosenPattern === 'prefix' && prefixList) {
-    name = `${getRandomElement(prefixList)} ${baseItem.name}`;
-  } else if (chosenPattern === 'suffix' && suffixList) {
-    name = `${baseItem.name} ${getRandomElement(suffixList)}`;
-  }
+  const chosenFlavorTemplate = (Math.random() < 0.5 && allFlavorTemplates.length > 0)
+    ? getRandomElement(allFlavorTemplates).template : null;
   
-  // --- Generate Effect Description ---
-  const usage = getRandomElement(magicEffect.usage);
-  const core = getRandomElement(magicEffect.effect_core);
-  const detail = getRandomElement(magicEffect.effect_detail);
-  let effectString = `${usage}, ${core} ${detail}`;
-  
-  // --- Generate the Price ---
-  const priceTag = magicEffect.price_tag;
-  const price = `This item is considered ${priceTag}, worth about ${priceData[priceTag]}.`;
+  const chosenDrawbackTemplate = (Math.random() < 0.3 && allDrawbackTemplates.length > 0)
+    ? getRandomElement(allDrawbackTemplates).template : null;
 
+  const effectTemplate = `${getRandomElement(magicEffect.usage)}, ${getRandomElement(magicEffect.effect_core)} ${getRandomElement(magicEffect.effect_detail)}`;
 
-  // --- Define Master Context for Templates ---
+  // --- Build Context ---
   const masterContext = {
     "base_item_name": baseItem.name,
     "item_category": itemCategory,
     "effect_power": magicEffect.power,
     "subject": "the user"
   };
-
-  // --- Generate Flavor & Drawbacks ---
-  const appearanceAndEffectTags = [...chosenAppearance.tags, ...magicEffect.appearance_tags];
-
-  let resolvedFlavor = null;
-  let resolvedDrawback = null;
-
-  // 50% chance to add flavor
-  if (Math.random() < 0.5) {
-
-    const itemFlavorTemplates = filterTemplatesByTags(baseItem.flavor_templates, appearanceAndEffectTags);
-    const effectFlavorTemplates = filterTemplatesByTags(magicEffect.flavor_templates, appearanceAndEffectTags);
-    const allFlavorTemplates = [...itemFlavorTemplates, ...effectFlavorTemplates];
-    
-    if (allFlavorTemplates.length > 0) {
-      const template = getRandomElement(allFlavorTemplates).template;
-      resolvedFlavor = resolveTemplateString(template, masterContext);
+  
+  if (chosenAppearance.context) {
+    for (const key in chosenAppearance.context) {
+      masterContext[key] = resolveTemplateString(chosenAppearance.context[key], masterContext);
     }
   }
 
-  // 30% chance to add a drawback
-  if (Math.random() < 0.30) {
-
-    const itemDrawbackTemplates = filterTemplatesByTags(baseItem.drawback_templates, appearanceAndEffectTags);
-    const effectDrawbackTemplates = filterTemplatesByTags(magicEffect.drawback_templates, appearanceAndEffectTags);
-    const allDrawbackTemplates = [...itemDrawbackTemplates, ...effectDrawbackTemplates];
-    
-    if (allDrawbackTemplates.length > 0) {
-      const template = getRandomElement(allDrawbackTemplates).template;
-      resolvedDrawback = resolveTemplateString(template, masterContext);
+  let allKeys = [
+    ...findKeys(chosenAppearance.template),
+    ...findKeys(effectTemplate),
+    ...findKeys(chosenFlavorTemplate),
+    ...findKeys(chosenDrawbackTemplate)
+  ];
+  
+  const uniqueKeys = [...new Set(allKeys)];
+  for (const key of uniqueKeys) {
+    if (!masterContext.hasOwnProperty(key)) {
+        masterContext[`_key_${key}`] = resolveKeyFromAllLists(key);
     }
   }
 
-  // --- Resolve core templates ---
-  const resolvedAppearance = resolveTemplateString(chosenAppearance.template, masterContext);
-  let resolvedEffect = resolveTemplateString(effectString, masterContext);
+ 
+  // ---  Generate Name ---
+  let name = baseItem.name;
+  let nameTag = "default"; 
 
+  // Get the nameTag *directly* from chosen magic effect.
+  if (magicEffect.name_tags && magicEffect.name_tags.length > 0) {
+    nameTag = getRandomElement(magicEffect.name_tags);
+  }
+
+  const prefixList = nameData.prefix[nameTag] || nameData.prefix["default"];
+  const suffixList = nameData.suffix[nameTag] || nameData.suffix["default"];
+  const epithetList = nameData.epithet[nameTag] || nameData.epithet["default"];
+
+
+  let chosenPattern = null;
+  if (epithetList && epithetList.length > 0 && Math.random() < 0.2) chosenPattern = 'epithet';
+  else if (prefixList && prefixList.length > 0 && suffixList && suffixList.length > 0) chosenPattern = (Math.random() < 0.5) ? 'prefix' : 'suffix';
+  else if (prefixList && prefixList.length > 0) chosenPattern = 'prefix';
+  else if (suffixList && suffixList.length > 0) chosenPattern = 'suffix';
+
+  if (chosenPattern === 'prefix') name = `${getRandomElement(prefixList)} ${baseItem.name}`;
+  else if (chosenPattern === 'suffix') name = `${baseItem.name} ${getRandomElement(suffixList)}`;
+  else if (chosenPattern === 'epithet') name = getRandomElement(epithetList);
+  
+  
+  // --- Resolve Templates ---
+  const rawAppearance = resolveTemplateString(chosenAppearance.template, masterContext);
+  const rawEffect = resolveTemplateString(effectTemplate, masterContext);
+  const rawFlavor = resolveTemplateString(chosenFlavorTemplate, masterContext);
+  const rawDrawback = resolveTemplateString(chosenDrawbackTemplate, masterContext);
+  const price = `This item is considered ${magicEffect.price_tag}, worth about ${priceData[magicEffect.price_tag]}.`;
+
+  // --- Post-Processing ---
+  const finalAppearance = fixGrammar(rawAppearance);
+  const finalEffect = fixGrammar(rawEffect);
+  const finalFlavor = rawFlavor ? fixGrammar(rawFlavor) : null;
+  const finalDrawback = rawDrawback ? fixGrammar(rawDrawback) : null;
 
   // --- Return final object ---
   return {
     name: name,
-    appearance: resolvedAppearance,
-    effect: resolvedEffect,
+    appearance: finalAppearance,
+    effect: finalEffect,
     price: price,
     power: magicEffect.power,
-    flavor: resolvedFlavor, 
-    drawback: resolvedDrawback
+    flavor: finalFlavor,
+    drawback: finalDrawback 
   };
 }
